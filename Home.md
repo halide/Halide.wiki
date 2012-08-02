@@ -1,1 +1,1 @@
-Welcome to the Halide wiki!
+[[Getting Started]]
