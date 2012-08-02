@@ -1,9 +1,9 @@
 # Getting Halide
 
-First, you'll need gcc 4.6 or newer, because Halide uses a bunch of C++11 features. Next, grab a binary distribution of the Halide compiler from the downloads page. Right now we support OS X >10.7 and 64-bit ubuntu linux.
+First, you'll need gcc 4.6 or newer, because Halide uses a bunch of C++11 features. Next, grab a binary distribution of the Halide compiler from the downloads page. Right now we support OS X >=10.7 and 64-bit Ubuntu Linux.
 
-For linux: https://github.com/downloads/halide/Halide/halide-linux64.tgz
-For os x: https://github.com/downloads/halide/Halide/halide-osx.tgz
+For Linux: https://github.com/downloads/halide/Halide/halide-linux64.tgz  
+For Mac: https://github.com/downloads/halide/Halide/halide-osx.tgz
 
 These files contain the halide library (libHalide.a) and a header file (Halide.h). Unpack these in a scratch directory:
 
