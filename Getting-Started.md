@@ -16,34 +16,36 @@ These files contain the halide library (libHalide.a) and a header file (Halide.h
 
 Next we'll write a minimal program that uses Halide. Open an editor and enter the following code:
 
-    #include "halide/Halide.h"
-    #include <stdio.h>
+```cpp
+#include "halide/Halide.h"
+#include <stdio.h>
+
+using namespace Halide;
+
+int main(int argc, char **argv) {
     
-    using namespace Halide;
+    // Define a halide function representing a linear ramp
+    Func f;
+    Var x;
     
-    int main(int argc, char **argv) {
-        
-        // Define a halide function representing a linear ramp
-        Func f;
-        Var x;
-        
-        f(x) = x*2;
-        
-        // JIT-compile and run the halide pipeline, evaluating f over the range [0, 9]
-        Image<int> im = f.realize(10);
-        
-        // Check we got the output we expected
-        for (int i = 0; i < 10; i++) {
-            if (im(i) != i*2) {
-                printf("Uh oh!, im(%d) should have been %d but instead it's %d\n",
-                       i, i*2, im(i));
-            }
+    f(x) = x*2;
+    
+    // JIT-compile and run the halide pipeline, evaluating f over the range [0, 9]
+    Image<int> im = f.realize(10);
+    
+    // Check we got the output we expected
+    for (int i = 0; i < 10; i++) {
+        if (im(i) != i*2) {
+            printf("Uh oh!, im(%d) should have been %d but instead it's %d\n",
+                   i, i*2, im(i));
         }
-        
-        printf("Success!\n");
-        
-        return 0;
     }
+    
+    printf("Success!\n");
+    
+    return 0;
+}
+```
 
 Save it as `hello_halide.cpp`. This defines a very simple Halide pipeline, JIT compiles it, and runs it. To compile this:
 
