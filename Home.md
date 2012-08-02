@@ -1,4 +1,2 @@
-[[Getting Started]]
-------------------
-
-[[Environment Variables]]
+- <big>**[[Getting Started]]**</big>
+- [[Environment Variables]]
