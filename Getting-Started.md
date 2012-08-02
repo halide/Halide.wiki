@@ -45,4 +45,4 @@ Save it as `hello_halide.cpp`. This defines a very simple Halide pipeline, JIT c
 
     $ g++-4.6 -std=c++0x hello_halide.cpp -L halide -lHalide -ldl -lpthread -o hello_halide
 
-Now run `./hello_halide`. If it prints "success", you're up and running!. For many more simple examples, look through our tests folder at 
+Now run `./hello_halide`. If it prints "success", you're up and running!. For many more simple examples, look through our tests folder at https://github.com/halide/Halide/tree/master/test/cpp. 
