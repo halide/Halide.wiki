@@ -79,6 +79,8 @@ Our function f was given the internal name "f0", and we realized it over the ran
 
 At tracing level 2 we also print every time we evaluate a halide function. The line `Storing f0 at 6 12` means that we evaluated f0 at location 6 and the result was 12. For less trivial pipelines you'll also see lines about loading from other functions, and when you use reductions, lines about initializing and updating certain sites in functions. 
 
+<!-- TODO: build up to the blur example, including all the scheduling code -->
+
 # Where do I go from here
 
 For many more simple examples, look through our tests folder at https://github.com/halide/Halide/tree/master/test/cpp. Good ones to look at at first are bounds, chunk, logical, fibonacci and convolution. These all use Halide as JIT compiler. In the apps folder: https://github.com/halide/Halide/tree/master/apps are a range of more complex image processing routines that use Halide as a static compiler. Check out wavelet, or local_laplacian.
