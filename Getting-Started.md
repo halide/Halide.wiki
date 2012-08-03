@@ -38,6 +38,7 @@ int main(int argc, char **argv) {
         if (im(i) != i*2) {
             printf("Uh oh!, im(%d) should have been %d but instead it's %d\n",
                    i, i*2, im(i));
+            return -1;
         }
     }
     
