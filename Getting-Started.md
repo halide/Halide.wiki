@@ -89,4 +89,4 @@ For many more simple examples, look through our tests folder at https://github.c
 
 # Compiling the Halide compiler
 
-This is hard due to lots of dependencies. Instructions are coming very soon, and we're working on automating it to make it much easier.
+This is currently a bit challenging because of dependencies. Instructions are coming very soon, and we're working on automating it to make it much easier.
