@@ -18,6 +18,8 @@ First we'll need to acquire an image to blur. If you have image reading/writing 
         srand(time(NULL));
         for (int y = 0; y < input.height(); y++) {
             for (int x = 0; x < input.width(); x++) {
-                input(x, y) = rand() & 0xffff;
+                input(x, y) = rand() % 1024;
             }
         }
+
+We didn't use the full 16-bit range, and limited ourselves to numbers between 0 and 1023, because we don't want to have to worry about overflow for this example.
