@@ -31,3 +31,8 @@ Defaults off. If `=1`, it bypasses the LLVM JIT and instead simulates JIT functi
 `HL_PSEUDOJIT_LOAD_PRECOMPILED`
 --------------------------------
 Defaults to false. If `=1`, this causes the pseudojit path to re-run with an existing SO from a previous run (or built by hand), rather than freshly compiling it every run. Only relevant for debugging.
+
+`HL_NUMTHREADS`
+--------------
+Defaults to 8.
+
