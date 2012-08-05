@@ -34,5 +34,5 @@ Defaults to false. If `=1`, this causes the pseudojit path to re-run with an exi
 
 `HL_NUMTHREADS`
 --------------
-Defaults to 8.
+Defaults to 8. This specifies the number of threads to use in the thread pool when you're parallelizing on a CPU target. You should set it to be equal to the number of processors you have (though in some cases you might want more or fewer).
 
