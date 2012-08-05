@@ -13,7 +13,12 @@ using namespace Halide;
     
 int main(int argc, char **argv) {
         
-    // First we'll need to acquire an image to blur. If you have image reading/writing code lying around you can use that. You can also grab our png-loading wrapper from http://github.com/halide/halide/tree/master/apps/png.h. For the code on this page, we'll just create a 16-bit image filled with random noise:
+    // First we'll need to acquire an image to blur. If you have image
+    // reading/writing code lying around you can use that. You can also
+    // grab our png-loading wrapper from
+    // http://github.com/halide/halide/tree/master/apps/png.h. 
+    // For the code on this page, we'll just create a 16-bit image filled 
+    // with random noise:
 
     Image<uint16_t> input(1024, 768);
 
@@ -24,7 +29,9 @@ int main(int argc, char **argv) {
         }
     }
 
-    // We didn't use the full 16-bit range, and limited ourselves to numbers between 0 and 1023, because we don't want to have to worry about overflow for this example.
+    // We didn't use the full 16-bit range, and limited ourselves to
+    // numbers between 0 and 1023, because we don't want to have to worry
+    // about overflow for this example.
 
     // Now we define a two-stage Halide pipeline that blurs this image:
     Func blur_x, blur_y;
@@ -61,14 +68,20 @@ Halide functions (Funcs) do not have boundaries. They are defined over
 an infinite integer domain. This means that Halide is free to evaluate
 them over any range. Input images, however, are bounded. 
 
-What we need to do now, is wrap the input image in a Halide function that defines a boundary condition for it:
+What we need to do now, is wrap the input image in a Halide function
+that defines a boundary condition for it:
 
 ```cpp
 Func clamped;
 clamped(x, y) = input(clamp(x, 0, input.width()-1), clamp(y, 0, input.height()-1));
 ```
 
-Now instead of using `input` in the definition of `blur_x`, we'll use `clamped`. `clamped` is a `Func`, so it can be evaluated over any domain. Furthermore, Halide can detect that `clamped` never loads the input image out of bounds, so it won't issue an error. We should also add a check to make sure the output is what we expected. The modified code looks like this:
+Now instead of using `input` in the definition of `blur_x`, we'll use
+`clamped`. `clamped` is a `Func`, so it can be evaluated over any
+domain. Furthermore, Halide can detect that `clamped` never loads the
+input image out of bounds, so it won't issue an error. We should also
+add a check to make sure the output is what we expected. The modified
+code looks like this:
 
 
 
@@ -91,7 +104,8 @@ int main(int argc, char **argv) {
         }
     }
 
-    // We define a three-stage Halide pipeline that adds a boundary condition and then blurs this image:
+    // We define a three-stage Halide pipeline that adds a boundary
+    // condition and then blurs this image: 
     Func blur_x, blur_y, clamped;
     Var x, y;
     
