@@ -1,6 +1,6 @@
 # Getting Halide
 
-First, you'll need gcc 4.6 or newer, because Halide uses a bunch of C++11 features. Next, grab a binary distribution of the Halide compiler from the downloads page. Right now we support OS X >=10.7 and 64-bit Ubuntu Linux.
+First, you'll need gcc 4.6 or newer, because Halide uses a bunch of C++11 features. If you don't want to compile gcc yourself on OS X you can obtain binaries from http://hpc.sourceforge.net/. Next, grab a binary distribution of the Halide compiler from the downloads page. Right now we support OS X >=10.7 and 64-bit Ubuntu Linux.
 
 For Linux: https://github.com/downloads/halide/Halide/halide-linux64.tgz  
 For Mac: https://github.com/downloads/halide/Halide/halide-osx.tgz
@@ -11,6 +11,8 @@ These files contain the halide library (libHalide.a) and a header file (Halide.h
     halide/
     halide/libHalide.a
     halide/Halide.h
+
+If you would like to use CUDA (i.e. ptx architecture) on OS X you will need to install at minimum the CUDA toolkit and drivers from http://developer.nvidia.com/cuda/cuda-downloads. The downloads provided here currently (as of August 11, 2012) only link to CUDA 4.2 drivers (Halide appears to require CUDA 5.0, but it appears NVidia doesn't have a publicly exposed CUDA 5.0 link (I think it's behind a login); when you install 4.2 and open the CUDA preferences pane, you can upgrade to 5.0 from here).
 
 # Using Halide
 
@@ -53,6 +55,8 @@ Save it as `hello_halide.cpp`. This defines a very simple Halide pipeline, JIT c
     $ g++-4.6 -std=c++0x hello_halide.cpp -L halide -lHalide -ldl -lpthread -o hello_halide
 
 Now run `./hello_halide`. If it prints "success", you're up and running!. 
+
+To run this with CUDA, we need to link against the cuda libraries by adding `-L /usr/local/cuda/lib -lcuda` to the compilation command. Then run `HL_TARGET=ptx ./hello_halide`. If it prints "success" (as well as a bunch of JITed ptx assembly), you're up and running on the GPU!
 
 # Debugging Halide code
 
