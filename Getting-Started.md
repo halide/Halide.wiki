@@ -1,9 +1,9 @@
 # Getting Halide
 
-First, you'll need gcc 4.6 or newer, because Halide uses a bunch of C++11 features. If you don't want to compile gcc yourself on OS X you can obtain binaries from http://hpc.sourceforge.net/. Next, grab a binary distribution of the Halide compiler from the downloads page. Right now we support OS X >=10.7 and 64-bit Ubuntu Linux.
+Right now we support OS X >=10.7 and 64-bit Ubuntu Linux. Download the appropriate package below:
 
-For Linux: https://github.com/downloads/halide/Halide/halide-linux64.tgz  
-For Mac: https://github.com/downloads/halide/Halide/halide-osx.tgz
+For Linux: https://github.com/downloads/halide/Halide/halide-20120824-linux.tgz  
+For Mac: https://github.com/downloads/halide/Halide/halide-20120824-osx.tgz
 
 These files contain the halide library (libHalide.a) and a header file (Halide.h). Unpack these in a scratch directory:
 
@@ -12,7 +12,7 @@ These files contain the halide library (libHalide.a) and a header file (Halide.h
     halide/libHalide.a
     halide/Halide.h
 
-If you would like to use CUDA (i.e. ptx architecture) on OS X you will need to install at minimum the CUDA toolkit and drivers from http://developer.nvidia.com/cuda/cuda-downloads. The downloads provided here currently (as of August 11, 2012) only link to CUDA 4.2 drivers (Halide appears to require CUDA 5.0, but it appears NVidia doesn't have a publicly exposed CUDA 5.0 link (I think it's behind a login); when you install 4.2 and open the CUDA preferences pane, you can upgrade to 5.0 from here).
+If you would like to use CUDA (i.e. ptx architecture) on OS X you will need to install at minimum the CUDA toolkit and drivers from http://developer.nvidia.com/cuda/cuda-downloads. On Ubuntu you just need the default ubuntu nvidia drivers. There's no need to install anything from nvidia's site.
 
 # Using Halide
 
