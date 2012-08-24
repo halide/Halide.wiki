@@ -56,7 +56,7 @@ Save it as `hello_halide.cpp`. This defines a very simple Halide pipeline, JIT c
 
 Currently llvm spits out some warnings about direct access to global weak symbols. Ignore them. Now run `./hello_halide`. If it prints "success", you're up and running!. 
 
-To run this with CUDA, run `HL_TARGET=ptx ./hello_halide`. If halide has trouble finding libcuda, you can manually link it in by adding `-L /usr/local/cuda/lib -lcuda` to the compilation command. If it prints "success" (as well as a bunch of JITed ptx assembly), you're up and running on the GPU!
+To run this with CUDA, run `HL_TARGET=ptx ./hello_halide`. If halide has trouble finding libcuda, you can manually link it in by adding `-L /usr/local/cuda/lib -lcuda` or similar to the compilation command. If it prints "success" (as well as a bunch of JITed ptx assembly), you're up and running on the GPU!
 
 # Debugging Halide code
 
