@@ -2,8 +2,8 @@
 
 Right now we support OS X >=10.7 and 64-bit Ubuntu Linux. Download the appropriate package below:
 
-For Linux: https://github.com/downloads/halide/Halide/halide-20120824-linux.tgz  
-For Mac: https://github.com/downloads/halide/Halide/halide-20120824-osx.tgz
+For Linux: https://github.com/downloads/halide/Halide/halide-20120831-linux.tgz  
+For Mac: https://github.com/downloads/halide/Halide/halide-20120831-osx.tgz
 
 These files contain the halide library (libHalide.a) and a header file (Halide.h). Unpack these in a scratch directory:
 
