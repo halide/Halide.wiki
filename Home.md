@@ -3,6 +3,4 @@
 
 ### Using Halide
 - [[Programming patterns]]
-
-### Working on the compiler
-- [[OCaml getting started resources]]
+- [[Scheduling FAQ]]
