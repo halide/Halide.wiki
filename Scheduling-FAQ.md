@@ -18,3 +18,31 @@ For a pure function, or a reduction initialization step, f.height must be at lea
 For a reduction update step, it can change the meaning to recompute the same element multiple times, so it rounds up to a multiple of 7.
 
 For the purpose of bounds inference, a vectorize is just a split, so this behavior is what lets you vectorize x by four even when the width of the input is not a multiple of four.
+
+### Loop and storage order
+> A few questions/assertions to hopefully confirm some details I think are accurate, but haven't found explicitly documented...
+> 
+> (1) If I never `reorder()` or `reorder_storage()` a `Func`, both processing order and memory layout will default to the ordering of assignment of the `Func`,
+> 
+    Func foo; foo(c, x, y) = whatever(); foo.bound(c, 0, 3);
+> 
+> we'll traverse via
+> 
+    for (y)
+      for (x)
+        for (c)
+> 
+> with memory arranged in row-major chunky-RGB style (i.e., innermost var clumped most tightly) 
+> 
+> (2) If I `reorder()` but never `reorder_storage()`, the memory layout is unaffected (see assertion 1). Likewise, `reorder_storage()` doesn't affect traversal order.
+> 
+> (3) If I call `reorder()` and/or `reorder_storage()` multiple times on the same `Func`, subsequent calls supersede previous ones entirely.
+
+Short answer is yes to all of the above.
+
+Slightly longer answer: You don't need to specify all of the vars in the `reorder` (or reorder_storage) call. If you don't, it just reorders the specified vars and leaves the other ones in the same places. This means a later reorder that specifies only some of the vars doesn't completely clobber the effect of the earlier reorders. E.g. the following is legal and possibly useful:
+
+    foo(x, y, _) = g(x, y, _) + 7;
+    foo.reorder(y, x); 
+
+While it can make sense to specify only some of the vars, you probably shouldn't use multiple reorder calls. I can't think of a case where it isn't confusing.
