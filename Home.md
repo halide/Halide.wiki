@@ -4,3 +4,4 @@
 ### Using Halide
 - [[Programming patterns]]
 - [[Scheduling FAQ]]
+- [[Debugging]]
