@@ -3,3 +3,4 @@
 - [Tutorials](https://github.com/halide/Halide/tree/master/tutorial)
 - [[Scheduling FAQ]]
 - [[Debugging Tips]]
+- [[Static vs. JIT compilation]]
