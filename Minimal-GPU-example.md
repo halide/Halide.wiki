@@ -1,5 +1,3 @@
-For a worked example of using the GPU, see [Tutorial lesson 12](http://halide-lang.org/docs/tutorial_2lesson_12_using_the_gpu_8cpp-example.html)
-
 The following is the simplest program that does something interesting on the GPU. It uses JIT compilation.
 
 ```cpp
@@ -43,3 +41,5 @@ int main(int argc, char **argv) {
 }
 
 ```
+
+For a longer worked example of using the GPU, see [Tutorial lesson 12](http://halide-lang.org/docs/tutorial_2lesson_12_using_the_gpu_8cpp-example.html)
