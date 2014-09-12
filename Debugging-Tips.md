@@ -27,7 +27,7 @@ f(x) = a + print_when(b < 0, b, " b was not supposed to be negative! It happened
 
 print_when returns the second argument. When the first argument is true, it prints all the arguments as a side-effect.
 
-# Understanding what a schedule is doing.
+# Understanding a schedule is doing
 
 You can using [Func::compile_to_lowered_stmt](http://halide-lang.org/docs/class_halide_1_1_func.html#a1c52d590b142458b600dcf420401c485) to compile a Halide pipeline to human-readable imperative psuedo-code that includes all the effects of scheduling. E.g:
 
