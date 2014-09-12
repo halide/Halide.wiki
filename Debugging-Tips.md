@@ -1,11 +1,11 @@
-# Debugging inferred function bounds
+## Debugging inferred function bounds
 HL_TRACE=1 prints out the boundaries of all realizations of Funcs. (Inlined Funcs don't really have boundaries.)
 
 Higher values of HL_TRACE start to print the loads and stores too.
 
 You can also call Func::trace_realizations to get a printf that displays the boundaries for a particular func.
 
-# Inspecting the value of an Expr at runtime
+## Inspecting the value of an Expr at runtime
 You can wrap a print around an Expr to print its value at runtime, e.g say you think b is taking on bad values in the following Func definition:
 ```cpp
 f(x) = a + b;
@@ -27,7 +27,7 @@ f(x) = a + print_when(b < 0, b, " b was not supposed to be negative! It happened
 
 print_when returns the second argument. When the first argument is true, it prints all the arguments as a side-effect.
 
-# Understanding a schedule
+## Understanding a schedule
 
 You can using [Func::compile_to_lowered_stmt](http://halide-lang.org/docs/class_halide_1_1_func.html#a1c52d590b142458b600dcf420401c485) to compile a Halide pipeline to human-readable imperative psuedo-code that includes all the effects of scheduling. E.g:
 
