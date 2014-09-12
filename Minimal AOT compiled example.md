@@ -1,4 +1,4 @@
-For ahead-of-time (AOT) compiled programs, there are two files involved. The first, "halide_generate.cpp", defines and builds a Halide pipeline, then compiles it into an object file. The second, "halide_run.cpp", will use this object file to run the pipeline.
+For ahead-of-time (AOT) compiled programs, there are two source files involved. The first, "halide_generate.cpp", defines and builds a Halide pipeline, then compiles it into an object file. The second, "halide_run.cpp", will use this object file to run the pipeline.
 
 halide_generate.cpp:
 
@@ -79,3 +79,5 @@ Compile and run it:
   0   1   2   3 ....
 
 ```
+
+For a more complete example of AOT compilation, see [tutorial lesson 10](http://halide-lang.org/docs/tutorial_2lesson_10_aot_compilation_generate_8cpp-example.html). For more complex examples, browse the [static tests](https://github.com/halide/Halide/tree/master/test/static), and the [apps](https://github.com/halide/Halide/tree/master/apps) in the repository.
