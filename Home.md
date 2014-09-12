@@ -4,3 +4,6 @@
 - [[Scheduling FAQ]]
 - [[Debugging Tips]]
 - [[Static vs. JIT compilation]]
+- [[Minimal JIT compiled example]]
+- [[Minimal AOT compiled example]]
+- [[Minimal GPU example]]
