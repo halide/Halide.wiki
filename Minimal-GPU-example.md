@@ -42,4 +42,4 @@ int main(int argc, char **argv) {
 
 ```
 
-For a longer worked example of using the GPU, see [Tutorial lesson 12](http://halide-lang.org/docs/tutorial_2lesson_12_using_the_gpu_8cpp-example.html)
+For a longer worked example of using the GPU, see [tutorial lesson 12](http://halide-lang.org/docs/tutorial_2lesson_12_using_the_gpu_8cpp-example.html)
