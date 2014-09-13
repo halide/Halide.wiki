@@ -71,3 +71,9 @@ g.compile_to_lowered_stmt("g.html", HTML);
 ```
 
 The [simplified version of f](http://halide-lang.org/example_simplified_stmt_output.html) has extraneous checks removed and significantly simplified index and bounds expressions. The contrast between [simplified](http://halide-lang.org/example_pipeline_simplified_stmt_output.html) and [complete](http://halide-lang.org/example_pipeline_stmt_output.html) versions of the multi-stage pipeline up to `g` is even more pronounced.
+
+Finally, this method can be used to log plain text, rather than interactive HTML, by simply omitting the final `HTML` argument (or explicitly specifying the default format, `Text`):
+
+```cpp
+f.compile_to_lowered_stmt("f.stmt"); // format defaults to Text
+```
