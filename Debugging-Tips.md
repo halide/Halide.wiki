@@ -70,4 +70,4 @@ g.compile_to_simplified_lowered_stmt("g-simplified.html", 256, 224, params, HTML
 g.compile_to_lowered_stmt("g.html", HTML);
 ```
 
-The [simplified version of f](http://halide-lang.org/example_simplified_stmt_output.html) has extraneous checks removed and significantly simplified index and bounds expressions.
+The [simplified version of f](http://halide-lang.org/example_simplified_stmt_output.html) has extraneous checks removed and significantly simplified index and bounds expressions. The contrast between [simplified](http://halide-lang.org/example_pipeline_simplified_stmt_output.html) and [complete](http://halide-lang.org/example_pipeline_stmt_output.html) versions of the multi-stage pipeline up to `g` is even more pronounced.
