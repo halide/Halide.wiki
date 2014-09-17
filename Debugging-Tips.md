@@ -25,7 +25,7 @@ You can also conditionally print:
 f(x) = a + print_when(b < 0, b, " b was not supposed to be negative! It happened at x = ", x);
 ```
 
-`print_when` returns the second argument. When the first argument is true, it prints all the arguments as a side-effect.
+`print_when` returns the second argument. When the first argument is true, it prints all the other arguments as a side-effect.
 
 ## Understanding a schedule
 
