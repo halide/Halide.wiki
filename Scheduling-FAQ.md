@@ -46,3 +46,30 @@ Slightly longer answer: You don't need to specify all of the vars in the `reorde
     foo.reorder(y, x); 
 
 While it can make sense to specify only some of the vars, you probably shouldn't use multiple reorder calls. I can't think of a case where it isn't confusing.
+
+### Parallel histograms
+A major limitation of Halide currently is that you cannot easily parallelize associative reductions like histogram construction. e.g., with code like:
+
+    ImageParam in;
+    Func hist;
+    RDom r(in);
+    hist(in(r.x, r.y)) += 1;
+
+you cannot split and parallelize `r.x` or `r.y` because there is a serial loop over these variables. Parallelizing them would create race conditions. You *can* parallelize this type of algorithm, but you have to do so in part by modifying the algorithm, itself, to write an explicitly tiled implementation (create a histogram for each image tile in parallel and then combine the histograms to get the global histogram). (Cf. Issue #925)
+
+The following is idiomatic code for a fast parallel histogram in Halide using CPU SIMD and multiple threads:
+
+    // Make a histogram per-row in parallel
+    RDom rx(0, width);
+    row_hist(x, y) = 0;
+    row_hist(im(rx, y), y) += 1;
+    
+    row_hist.compute_root().vectorize(x, 8).parallel(y);
+    row_hist.update().parallel(y);
+    
+    // Add the per-row histograms
+    RDom ry(0, height);
+    hist(x) = sum(row_hist(x, ry));
+    
+    // This second stage can be vectorized across histogram buckets
+    hist.compute_root().vectorize(x, 8);
