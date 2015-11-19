@@ -48,32 +48,3 @@ int main(int argc, char **argv) {
 ```
 
 produces [this output](http://halide-lang.org/example_stmt_output.html)
-
-This functionality also has a variant which _simplifies_ the lowered pseudocode, given concrete output bounds and other parameter values, called [`Func::compile_to_simplified_lowered_stmt`](http://halide-lang.org/docs/class_halide_1_1_func.html#a052a6f0c9ef689593bad537b4e0a37b8). This does not reflect the exact code which is generated during compilation, which normally supports arbitrary output bounds and parameter sizes, but it can further simplify the basic structure of the pseudocode for easier comprehension. It is used just like the example above, but with additional arguments to specify concrete parameter values for simplification:
-
-```cpp
-//...
-// dump simplified pseudocode, assuming a 256x224 output, like f.realize(256, 224)
-f.compile_to_simplified_lowered_stmt("f-simplified.html", 256, 224, HTML);
-
-// or, given a function with more parameters...
-Param<int> p;
-Func g;
-g(x,y) = f(p*x, p*y);
-
-// ...specify concrete values for those parameters, as well:
-std::map<std::string, Expr> params;
-params[p.name()] = 2;
-g.compile_to_simplified_lowered_stmt("g-simplified.html", 256, 224, params, HTML);
-
-// and the full program, for comparison:
-g.compile_to_lowered_stmt("g.html", HTML);
-```
-
-The [simplified version of f](http://halide-lang.org/example_simplified_stmt_output.html) has extraneous checks removed and significantly simplified index and bounds expressions. The contrast between [simplified](http://halide-lang.org/example_pipeline_simplified_stmt_output.html) and [complete](http://halide-lang.org/example_pipeline_stmt_output.html) versions of the multi-stage pipeline up to `g` is even more pronounced.
-
-Finally, this method can be used to log plain text, rather than interactive HTML, by simply omitting the final `HTML` argument (or explicitly specifying the default format, `Text`):
-
-```cpp
-f.compile_to_lowered_stmt("f.stmt"); // format defaults to Text
-```
