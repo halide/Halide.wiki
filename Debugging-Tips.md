@@ -48,3 +48,5 @@ int main(int argc, char **argv) {
 ```
 
 produces [this output](http://halide-lang.org/example_stmt_output.html)
+
+For a quick look at just the loop nests, you can use [`Func::print_loop_nest`](http://halide-lang.org/docs/class_halide_1_1_func.html#a365488c2eaf769c61635120773e541e1). This is used extensively in the tutorials.
