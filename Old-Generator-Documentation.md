@@ -49,6 +49,7 @@ Most Generator classes will only need to provide a build() method
 that the base class will call, and perhaps declare a Param and/or
 GeneratorParam:
 
+```
    class XorImage : public Generator<XorImage> {
    public:
        GeneratorParam<int> channels{"channels", 3};
@@ -64,6 +65,7 @@ GeneratorParam:
        }
    };
    RegisterGenerator<XorImage> reg_xor{"xor_image"};
+```
 
 By default, this code schedules itself for 3-channel (RGB) images;
 by changing the value of the "channels" GeneratorParam before calling
