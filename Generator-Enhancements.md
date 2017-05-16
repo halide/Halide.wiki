@@ -211,7 +211,14 @@ using an array type as the type parameter:
       }
     };
 
-You can also leave array size unspecified, in which case it will be inferred from the input vector, or (optionally) explicitly specified via a resize() method:
+ You can also leave array size unspecified, with some caveats:
+   - For ahead-of-time compilation, Inputs must have a concrete size specified
+     via a GeneratorParam at build time (e.g., pyramid.size=3)
+   - For JIT compilation via a Stub, Inputs array sizes will be inferred
+     from the vector passed.
+   - For ahead-of-time compilation, Outputs may specify a concrete size
+     via a GeneratorParam at build time (e.g., pyramid.size=3), or the
+     size can be specified via a resize() method.
 
     class Pyramid : public Generator<Pyramid> {
     public:
@@ -238,7 +245,7 @@ Note that both Input and Output arrays support a limited subset of the methods f
 * `size()`
 * `begin()`
 * `end()`
-* `resize()`
+* `resize()`  (Output only)
 
 
 ## Separating Scheduling from Building
