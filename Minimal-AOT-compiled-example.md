@@ -11,9 +11,10 @@ int main(int argc, char **argv) {
   Halide::Func f;
   Halide::Var x, y;
   f(x, y) = x + y;
-
+ 
+  std::vector<Halide::Argument> args(0);
   // Compile it to an object file and header.
-  f.compile_to_file("gradient");
+  f.compile_to_file("gradient", args);
 
   return 0;
 }
@@ -32,7 +33,6 @@ gradient.h gradient.o
 halide_run.cpp:
 
 ```cpp
-
 // Compiling and running halide_generate.cpp produced the following header:
 #include "gradient.h"
 
@@ -44,20 +44,31 @@ halide_run.cpp:
 int main(int argc, char **argv) {
     // This pipeline has no inputs. We still need to make a buffer_t
     // to hold the output.
-    buffer_t output = {0};
+    halide_buffer_t  output = {0};
 
     int result[32*32];
 
-    // Request the gradient function over a 32x32 box.
-    output.extent[0] = 32; // Width.
-    output.extent[1] = 32; // Height.
-    output.stride[0] = 1;  // Spacing in memory between adjacent values of x.
-    output.stride[1] = 32; // Spacing in memory between adjacent values of y;
-    output.elem_size = sizeof(int); // Bytes per element.
-    output.host = (uint8_t *)result;
+   // // Request the gradient function over a 32x32 box.
+   output.host          = (uint8_t *) result        ; 
 
+   output.type.code     = halide_type_int           ;
+   output.type.bits     = sizeof(int32_t)*8         ;
+   output.type.lanes    = 1                         ;
+
+
+   //setup the dimension info
+   output.dimensions    = 2                         ;
+   halide_dimension_t  dim[2];
+   
+   dim[0].extent        = 32 ;// Width
+   dim[0].stride        = 1  ;
+   dim[1].extent        = 32 ;// Heigth
+   dim[1].stride        = 32 ;
+   output.dim           = dim;
+   
     // Run the pipeline
-    gradient(&output);
+    //f_old_buffer_t(&output);
+    f(&output);
 
     // Print the result.
     for (int y = 0; y < 32; y++) {
@@ -74,7 +85,7 @@ int main(int argc, char **argv) {
 Compile and run it:
 ```
 
-% g++ halide_run.cpp gradient.o -lpthread -o halide_run
+% g++ halide_run.cpp gradient.o -o halide_run
 % ./halide_run
   0   1   2   3 ....
 
