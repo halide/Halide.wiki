@@ -22,7 +22,7 @@ int main(int argc, char **argv) {
 
 Compile and run it. On linux, that looks like:
 ```
-% g++ halide_generate.cpp -I Halide/include -L Halide/lib -lHalide -o halide_generate
+% g++ halide_generate.cpp -I Halide/include -L Halide/lib -lHalide -o halide_generate -std=c++11
 % LD_LIBRARY_PATH=Halide/lib ./halide_generate
 % ls gradient.*
 gradient.h gradient.o
