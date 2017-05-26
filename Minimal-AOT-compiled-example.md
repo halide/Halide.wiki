@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
 Compile and run it:
 ```
 
-% g++ halide_run.cpp gradient.o -o halide_run
+% g++ halide_run.cpp gradient.o -lpthread -o halide_run
 % ./halide_run
   0   1   2   3 ....
 
