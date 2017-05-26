@@ -36,44 +36,24 @@ halide_run.cpp:
 // Compiling and running halide_generate.cpp produced the following header:
 #include "gradient.h"
 
-// Note we don't include Halide.h. This program doesn't depend on libHalide.
+// Note we don't include Halide.h. This program doesn't depend on libHalide. We will however include a Buffer helper type:
+#include "HalideBuffer.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 
 int main(int argc, char **argv) {
-    // This pipeline has no inputs. We still need to make a buffer_t
+    // This pipeline has no inputs. We still need to make a buffer
     // to hold the output.
-    halide_buffer_t  output = {0};
+    Halide::Runtime::Buffer<int> output(32, 32);
 
-    int result[32*32];
-
-   // // Request the gradient function over a 32x32 box.
-   output.host          = (uint8_t *) result        ; 
-
-   output.type.code     = halide_type_int           ;
-   output.type.bits     = sizeof(int32_t)*8         ;
-   output.type.lanes    = 1                         ;
-
-
-   //setup the dimension info
-   output.dimensions    = 2                         ;
-   halide_dimension_t  dim[2];
-   
-   dim[0].extent        = 32 ;// Width
-   dim[0].stride        = 1  ;
-   dim[1].extent        = 32 ;// Heigth
-   dim[1].stride        = 32 ;
-   output.dim           = dim;
-   
     // Run the pipeline
-    //f_old_buffer_t(&output);
-    f(&output);
+    f(output);
 
     // Print the result.
     for (int y = 0; y < 32; y++) {
         for (int x = 0; x < 32; x++) {
-            printf("%3d ", result[y * 32 + x]);
+            printf("%3d ", output(x, y));
         }
         printf("\n");
     }
