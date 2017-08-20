@@ -22,6 +22,18 @@ buffer, and thus has no defined extents.
 
     Input<Func> input{"input", Float(32), 2};
 
+The equivalent of an `ImageParam` backed by an actual buffer can be created
+by an `Input<Buffer<T>>` like this:
+
+    ImageParam input{UInt(8), 2, "input"};
+
+becomes:
+
+    Input<Buffer<uint8_t>> input{"input", 2};
+
+This allows you (in comparison to an `Input<Func>`) to access the `width()` and
+`height()` of the buffer.
+
 It is an error for a Generator to declare both `Input<>` and `Param<>` or
 `ImageParam` (i.e.: if you use `Input<>` you may not use the previous syntax).
 
