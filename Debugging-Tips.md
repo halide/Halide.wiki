@@ -12,22 +12,22 @@ There are several possible types of bugs, with their own typical causes and pref
 	</tr>
 	<tr>
 		<td>Program runs as expected, but output is incorrect.</td>
-		<td><a href="#algobug">Algorithm bug</a></td> 
+		<td>Algorithm bug</td> 
 		<td><a href="#printing">printing</a>, <a href="#tracing">tracing</a></td>
 	</tr>
 	<tr>
 		<td>Program runs with correct output, but the schedule did not have the intended effect.</td>
-		<td><a href="#schedbug">Schedule bug</a></td> 
+		<td>Schedule bug</td> 
 		<td><a href="#tracing">tracing</a>, <a href="#programinspection">generated program inspection</a></td>
 	</tr>
 	<tr>
 		<td>Program crashes in the C++ code that defines the algorithm/schedule.</td>
-		<td><a href="#cppbug">C++ bug</a> or <a href="#hlerror">Halide error</a></td> 
+		<td>C++ bug or Halide error</td> 
 		<td><a href="#cppdebug">C++ debugging</a>, <a href="#introspection">introspection</a></td>
 	</tr>
 	<tr>
 		<td>Program crashes in the "runner program" that calls the Halide-generated program runtime.</td>
-		<td><a href="#cppbug">C++ bug</a> in runner program</td> 
+		<td>C++ bug in runner program</td> 
 		<td>Normal debugging techniques for the language in which the runner is written (typically C/C++, see <a href="#cppdebug">C/C++ debugging</a>)</td>
 	</tr>
 	<tr>
