@@ -475,7 +475,7 @@ Previously, you'd register a Generator by explicitly instantiating a RegisterGen
 
 This still works, but we're introducing a simpler registration macro:
  
-    HALIDE_REGISTER_GENERATOR(MyGen, "my_gen")  // no semicolon at end
+    HALIDE_REGISTER_GENERATOR(MyGen, my_gen)  // no semicolon at end
 
 If you want to generate a Stub for your Generator, you must use the new-style registration macro, and add that information to the declaration:
 
