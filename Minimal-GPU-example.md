@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
     f.compile_jit(target);
 
     // Run it.
-    Halide::Image<int> result = f.realize(32, 32);
+    Halide::Buffer<int> result = f.realize(32, 32);
 
     // Print the result.
     for (int y = 0; y < result.height(); y++) {
