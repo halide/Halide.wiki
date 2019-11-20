@@ -8,11 +8,11 @@ The following is the simplest program that does something interesting on the GPU
 int main(int argc, char **argv) {
     // Define a gradient function.
     Halide::Func f;
-    Halide::Var x, y;
+    Halide::Var x, y, xo, xi, yo, yi;
     f(x, y) = x + y;
 
     // Schedule f on the GPU in 16x16 tiles.
-    f.gpu_tile(x, y, 16, 16);
+    f.gpu_tile(x, y, xo, yo, xi, yi, 16, 16);
 
     // Construct a target that uses the GPU.
     Halide::Target target = Halide::get_host_target();
