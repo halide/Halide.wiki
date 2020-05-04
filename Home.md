@@ -7,3 +7,6 @@
 - [[Minimal JIT compiled example]]
 - [[Minimal AOT compiled example]]
 - [[Minimal GPU example]]
+
+### For contributors
+- [[Using CMake]]
