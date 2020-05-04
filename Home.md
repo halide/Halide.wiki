@@ -9,4 +9,4 @@
 - [[Minimal GPU example]]
 
 ### For contributors
-- [[Using CMake]]
+- [[Authoring CMakeLists.txt in the Halide Project]]
