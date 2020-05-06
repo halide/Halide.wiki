@@ -14,7 +14,7 @@ dev@ubuntu:~$ sudo apt upgrade
 Then, install Halide's necessary build tools and dependencies.
 
 ```console
-dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev python3-imageio
+dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev python3-imageio ninja-build
 ```
 
 Next, you will need the [latest version of CMake](https://apt.kitware.com/):
@@ -27,3 +27,16 @@ dev@ubuntu:~$ sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
 ```
 
 Be sure to also install the any GPU drivers for your system (either Nvidia or AMD).
+
+## Get Halide & run the build
+
+This is mostly copied from the README, so check there first if these instructions have gone stale.
+
+```console
+dev@ubuntu:~$ git clone https://github.com/halide/Halide.git
+dev@ubuntu:~$ mkdir Halide-build
+dev@ubuntu:~$ cd Halide-build
+dev@ubuntu:~/Halide-build$ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../Halide
+dev@ubuntu:~/Halide-build$ cmake --build .
+dev@ubuntu:~/Halide-build$ ctest
+```
