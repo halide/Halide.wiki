@@ -41,5 +41,5 @@ dev@ubuntu:~$ mkdir Halide-build
 dev@ubuntu:~$ cd Halide-build
 dev@ubuntu:~/Halide-build$ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ../Halide
 dev@ubuntu:~/Halide-build$ cmake --build .
-dev@ubuntu:~/Halide-build$ ctest
+dev@ubuntu:~/Halide-build$ ctest -j $(nproc)
 ```
