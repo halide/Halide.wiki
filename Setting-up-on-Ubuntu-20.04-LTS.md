@@ -22,7 +22,8 @@ dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang
 Next, you will need the [latest version of CMake](https://apt.kitware.com/):
 
 ```console
-dev@ubuntu:~$ wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | sudo tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
+dev@ubuntu:~$ wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | \
+              gpg --dearmor - | sudo tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
 dev@ubuntu:~$ sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ focal main'
 dev@ubuntu:~$ sudo apt install cmake kitware-archive-keyring
 dev@ubuntu:~$ sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
