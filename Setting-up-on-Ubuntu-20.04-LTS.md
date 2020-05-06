@@ -14,7 +14,9 @@ dev@ubuntu:~$ sudo apt upgrade
 Then, install Halide's necessary build tools and dependencies.
 
 ```console
-dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev python3-imageio ninja-build
+dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev \
+              zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev \
+              python3-imageio ninja-build libopenblas-dev
 ```
 
 Next, you will need the [latest version of CMake](https://apt.kitware.com/):
