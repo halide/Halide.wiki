@@ -1,0 +1,29 @@
+This is a short guide to installing the necessary packages to fully build and package Halide on your local computer. These instructions have also been tested on the WSL Ubuntu 20.04 LTS app, available from the Microsoft Store.
+
+These instructions also assume a fresh install.
+
+## Necessary packages
+
+First, update your system.
+
+```console
+dev@ubuntu:~$ sudo apt update
+dev@ubuntu:~$ sudo apt upgrade
+```
+
+Then, install Halide's necessary build tools and dependencies.
+
+```console
+dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev python3-imageio
+```
+
+Next, you will need the [latest version of CMake](https://apt.kitware.com/):
+
+```console
+dev@ubuntu:~$ wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | sudo tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
+dev@ubuntu:~$ sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ focal main'
+dev@ubuntu:~$ sudo apt install cmake kitware-archive-keyring
+dev@ubuntu:~$ sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
+```
+
+Be sure to also install the any GPU drivers for your system (either Nvidia or AMD).
