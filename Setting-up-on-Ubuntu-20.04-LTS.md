@@ -31,7 +31,7 @@ dev@ubuntu:~$ sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
 
 Alternatively, you can install CMake via the Snap store:
 
-```
+```console
 dev@ubuntu:~$ snap install cmake
 ```
 
