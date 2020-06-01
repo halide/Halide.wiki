@@ -14,8 +14,8 @@ dev@ubuntu:~$ sudo apt upgrade
 Then, install Halide's necessary build tools and dependencies.
 
 ```console
-dev@ubuntu:~$ sudo apt install build-essential clang-tools lld llvm-dev libclang-dev \
-              zlib1g-dev libpng-dev libjpeg-dev libgl-dev python3-pybind11 python3-dev \
+dev@ubuntu:~$ sudo apt install git clang-tools lld llvm-dev libclang-dev \
+              libpng-dev libjpeg-dev libgl-dev python3-scipy python3-dev \
               python3-imageio ninja-build libopenblas-dev
 ```
 
@@ -27,6 +27,12 @@ dev@ubuntu:~$ wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 
 dev@ubuntu:~$ sudo apt-add-repository 'deb https://apt.kitware.com/ubuntu/ focal main'
 dev@ubuntu:~$ sudo apt install cmake kitware-archive-keyring
 dev@ubuntu:~$ sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
+```
+
+Alternatively, you can install CMake via the Snap store:
+
+```
+dev@ubuntu:~$ snap install cmake
 ```
 
 Be sure to also install the any GPU drivers for your system (either Nvidia or AMD).
