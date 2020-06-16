@@ -1,5 +1,5 @@
 # CMake
-Halide uses CMake version 3.14. Therefore, you should prefer to use as modern CMake code as you can to implement new features in the build.
+Halide uses CMake version 3.16. Therefore, you should prefer to use as modern CMake code as you can to implement new features in the build.
 
 ## General guidelines
 
