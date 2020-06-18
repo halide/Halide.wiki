@@ -38,7 +38,7 @@ Alternatively, you can install CMake via the Snap store:
 dev@ubuntu:~$ snap install cmake
 ```
 
-Be sure to also install the any GPU drivers for your system (either Nvidia or AMD).
+Be sure to also install the GPU drivers for your system (either Nvidia or AMD).
 
 ## Get Halide & run the build
 
