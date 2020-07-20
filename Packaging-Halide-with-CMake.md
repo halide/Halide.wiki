@@ -35,6 +35,8 @@ $ cmake --build . --config Debug
 $ cmake --build . --config Release
 ```
 
+That builds `{Static, Shared} x {Debug, Release}` variants
+
 # Windows 
 
 # macOS
