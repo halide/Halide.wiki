@@ -22,7 +22,7 @@ dev@ubuntu:~$ sudo apt install \
                   libopenblas-dev libeigen3-dev libatlas-base-dev
 ```
 
-Next, you will need the [latest version of CMake](https://apt.kitware.com/):
+Next, you will want the [latest version of CMake](https://apt.kitware.com/) (3.16+ supported):
 
 ```console
 dev@ubuntu:~$ wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null |\
