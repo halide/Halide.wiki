@@ -12,4 +12,3 @@
 - [[Authoring CMakeLists.txt in the Halide Project]]
 - [[Setting up on Ubuntu 20.04 LTS]]
 - [[Setting up on macOS Catalina]]
-- [[Packaging Halide with CMake]]
