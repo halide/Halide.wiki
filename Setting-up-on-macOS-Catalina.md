@@ -7,7 +7,13 @@ This will require you to install Xcode as well as running `xcode-select --instal
 Then, run:
 
 ```
-$ brew install cmake ninja llvm libpng libjpeg python3
+$ brew install cmake doxygen ninja llvm libpng libjpeg python@3.8
+```
+
+From the root of the repository, run:
+
+```
+$ pip3 install -r python_bindings/requirements.txt
 ```
 
 # Build with CMake
