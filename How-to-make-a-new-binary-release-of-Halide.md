@@ -40,4 +40,4 @@ git add docs
 
 10. Sanity check the docs and tutorials by opening docs/index.html and tutorials/tutorial_introduction.html in a browser
 
-11. Open A PR on halide.github.com
+11. Open a PR on halide.github.com
