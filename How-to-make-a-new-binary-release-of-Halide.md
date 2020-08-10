@@ -4,8 +4,7 @@ Halide now uses SemVer.
 
 1. Determine the new SemVer version. Ideally, we cut new major versions on the same schedule as LLVM, so the major version should match the bundled LLVM version. Call this version "$VERSION" with components $MAJOR, $MINOR, $PATCH
 
-2. Find commit for release. Commits that are quickly followed by another don’t get a full set of builds, so pick the last commit of the day, or check https://buildbot.halide-lang.org/ to see what exists.
-  export COMMIT="a28f877f133655075fd21538ad13f5cdefdf4515"
+2. Find commit for release. Commits that are quickly followed by another don’t get a full set of builds, so pick the last commit of the day, or check https://buildbot.halide-lang.org/ to see what exists. export COMMIT="a28f877f133655075fd21538ad13f5cdefdf4515" (for instance)
 
 3. Download all stuff for a Halide release:
 
