@@ -9,7 +9,7 @@ This document describes how to do a new binary release of Halide. It is intended
 
 The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, mingw-64, win-32 and win-64. You want the most recent llvm release version for each platform, or failing that, trunk. For windows you only want the ones tagged “distro”. So go ahead and delete the others. This should leave you with 8 tgz/zip files (one per platform). 
 
-3. Draft new release, tag with date in form "release_yyyy_mm_dd", target "recent commit" and use the commit hash, title "Halide yyyy/mm/dd"
+3. Draft new release, tag with date in form "release-MAJOR.MINOR.PATCH", target "recent commit" and use the commit hash, title "Halide MAJOR.MINOR.PATCH"
 
 4. Draft release notes, use git log --no-merges --oneline ${PREVIOUS_RELEASE}..${COMMIT} to help jog memory, or use https://github.com/halide/Halide/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aclose+closed:>YYYY-MM-DD  to see landed pull requests since last release
 
