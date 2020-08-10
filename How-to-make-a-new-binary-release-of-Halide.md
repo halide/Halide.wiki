@@ -1,5 +1,9 @@
 This document describes how to do a new binary release of Halide. It is intended for the Halide devs rather than Halide users. Please update this page each time you do a binary release to keep the instructions current. These instructions assume you're working on ubuntu.
 
+Halide now uses SemVer.
+
+1. Determine the new SemVer version. Ideally, we cut new major versions on the same schedule as LLVM, so the major version should match the bundled LLVM version. Call this version "$VERSION" with components $MAJOR, $MINOR, $PATCH
+
 1. Find commit for release. Commits that are quickly followed by another don’t get a full set of builds, so pick the last commit of the day, or check https://buildbot.halide-lang.org/ to see what exists.
   export COMMIT="a28f877f133655075fd21538ad13f5cdefdf4515"
 
@@ -9,7 +13,9 @@ This document describes how to do a new binary release of Halide. It is intended
 
 The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, mingw-64, win-32 and win-64. You want the most recent llvm release version for each platform, or failing that, trunk. For windows you only want the ones tagged “distro”. So go ahead and delete the others. This should leave you with 8 tgz/zip files (one per platform). 
 
-3. Draft new release, tag with date in form "release-MAJOR.MINOR.PATCH", target "recent commit" and use the commit hash, title "Halide MAJOR.MINOR.PATCH"
+2. Create a branch named "release/$MAJOR.x" pointing to $COMMIT. If we are drafting a new minor version, create a branch named "release/$MAJOR.$MINOR.x", pointing to $COMMIT.
+
+3. Draft new release, tag with new version in form "v$VERSION", target "recent commit" and use $COMMIT, title "Halide $VERSION"
 
 4. Draft release notes, use git log --no-merges --oneline ${PREVIOUS_RELEASE}..${COMMIT} to help jog memory, or use https://github.com/halide/Halide/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aclose+closed:>YYYY-MM-DD  to see landed pull requests since last release
 
