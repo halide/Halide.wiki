@@ -48,5 +48,5 @@ This is mostly copied from the README, so check there first if these instruction
 dev@ubuntu:~$ git clone https://github.com/halide/Halide.git
 dev@ubuntu:~$ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -S Halide -B Halide-build
 dev@ubuntu:~$ cmake --build Halide-build
-dev@ubuntu:~$ cd Halide-build ; ctest -j $(nproc)
+dev@ubuntu:~$ (cd Halide-build ; ctest -j $(nproc))
 ```
