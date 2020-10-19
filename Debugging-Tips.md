@@ -199,7 +199,7 @@ This command is useful for seeing the overall loop nest structure of the generat
 
 ### Pseudo-code generation
 
-You can use [`Func::compile_to_lowered_stmt`](http://halide-lang.org/docs/class_halide_1_1_func.html#a1c52d590b142458b600dcf420401c485) to compile a Halide pipeline to human-readable imperative psuedo-code that includes all the effects of scheduling.
+You can use [`Func::compile_to_lowered_stmt`](http://halide-lang.org/docs/class_halide_1_1_func.html#a1c52d590b142458b600dcf420401c485) to compile a Halide pipeline to human-readable imperative pseudo-code that includes all the effects of scheduling.
 
 ```cpp
 #include <Halide.h>
@@ -242,6 +242,6 @@ Adding debug info to your program will not degrade the performance of the kernel
 
 A Halide-generated kernel may crash with a descriptive error message if the user attempts to use it in an incorrect way (e.g. with a badly dimensioned input or output buffer). However, it is unusual for Halide-generated programs to crash in the middle of computation. If it does happen, there can be several causes:
 
-* A _segmentation fault_ typically means there was something wrong with the buffer decriptors passed to the Halide program (for example, the allocation of a buffer may be smaller than its descriptor suggests). This would be a bug in the control code calling the Halide program.
+* A _segmentation fault_ typically means there was something wrong with the buffer descriptors passed to the Halide program (for example, the allocation of a buffer may be smaller than its descriptor suggests). This would be a bug in the control code calling the Halide program.
 * An _arithmetic exception_ may occur if the algorithm you have described performs a division by zero. Using a debugger won't help much, as it would step through the generated code and not give useful information about the root cause. You could however _trace realizations_ to at least know what section of the program causes the fault, then carefully check all divisions to make sure they will not attempt to divide by zero.
 * In rare cases, the issue could be a _compiler bug_ which caused Halide to generate an incorrect program. In such a case, try to make a minimal example and post it in the [GitHub issues list](https://github.com/halide/Halide/issues).
