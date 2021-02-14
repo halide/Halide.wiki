@@ -1,3 +1,5 @@
+If you're looking for Halide's [[Google Summer of Code 2021]] projects, click on the link.
+
 ### Using Halide
 - [Documentation](http://halide-lang.org/docs)
 - [Tutorials](https://github.com/halide/Halide/tree/master/tutorial)
