@@ -9,6 +9,5 @@
 - [[Minimal GPU example]]
 
 ### For contributors
-- [[Authoring CMakeLists.txt in the Halide Project]]
 - [[Setting up on Ubuntu 20.04 LTS]]
 - [[Setting up on macOS Catalina]]
