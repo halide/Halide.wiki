@@ -1,4 +1,4 @@
-This document describes how to do a new binary release of Halide. It is intended for the Halide devs rather than Halide users. Please update this page each time you do a binary release to keep the instructions current. These instructions assume you're working on ubuntu.
+This document describes how to do a new binary release of Halide. It is intended for the Halide devs rather than Halide users. Please update this page each time you do a binary release to keep the instructions current. These instructions assume you're working on Ubuntu.
 
 Halide now uses SemVer.
 
@@ -10,7 +10,7 @@ Halide now uses SemVer.
 
   `wget -nd --directory-prefix="${COMMIT}" -r --no-parent --no-clobber -A "*${COMMIT}*" https://buildbot.halide-lang.org/`
 
-The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, mingw-64, win-32 and win-64. You want the most recent llvm release version for each platform, or failing that, trunk. For windows you only want the ones tagged “distro”. So go ahead and delete the others. This should leave you with 8 tgz/zip files (one per platform). 
+The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, win-32 and win-64. You want the most recent llvm release version for each platform, or failing that, trunk. For windows you only want the ones tagged “distro”. So go ahead and delete the others. This should leave you with 7 tgz/zip files (one per platform). 
 
 4. Create a branch named "release/$MAJOR.x" pointing to $COMMIT. If we are drafting a new minor version, create a branch named "release/$MAJOR.$MINOR.x", pointing to $COMMIT.
 
@@ -22,15 +22,19 @@ The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, mingw-64,
 
 8. Publish
 
-9. in Halide, sync to COMMIT, then:
+9. In Halide, sync to COMMIT, then:
 
-`make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh `
+```
+make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh
+```
 
 This script requires that gdb be installed, so running on a Linux is much easier than OSX. Also note you must have functioning opencl installed.
 
 10. in halide.github.com:
 
-```cd tutorials/ && bash ./gen_tutorials.sh `ls ~/my_halide_dir/tutorial/*.{cpp,sh}` ``` 
+```
+cd tutorials/ && bash ./gen_tutorials.sh `ls ~/my_halide_dir/tutorial/*.{cpp,sh}`
+``` 
 
 Again, this is likely to require running from a Linux box. You must have “highlight” installed.
 
