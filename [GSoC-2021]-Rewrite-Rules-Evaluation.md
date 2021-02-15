@@ -19,6 +19,7 @@ _Stretch goal(s)_:
 
 **Some C++ experience is required for this project. Halide experience will be useful but not required.**
 - C++14
+- Some experience with template metaprogramming
 
 ## Difficulty Level
 
