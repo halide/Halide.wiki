@@ -26,5 +26,5 @@ Medium
 
 ## Mentors
 
-@rootjalex
-@abadams
+* [@rootjalex](https://github.com/rootjalex)
+* [@abadams](https://github.com/abadams)
