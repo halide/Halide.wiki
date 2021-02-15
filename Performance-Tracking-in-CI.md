@@ -28,7 +28,7 @@ _Stretch goals_ include:
 
 ## Difficulty level
 
-Easy-Medium, depending on your web development experience.
+**Medium**, maybe Easy if you have significant web development experience.
 
 ## Mentors
 
