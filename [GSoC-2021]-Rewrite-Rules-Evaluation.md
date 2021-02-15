@@ -7,6 +7,11 @@ x + 0 -> x
 ```
 We have a list of thousands of verifiably correct rules that are not currently used in the compiler. This project would evaluate how useful these rewrite rules are, for both compile time and code execution time, individually and as sets of rules (as some rules may enable others to be used).
 
+Some relevant metrics that we would like information on:
+* Reduction in compile time
+* Reduction in execution time
+* Reduction in memory usage at execution time
+
 ## Expected Outcomes
 
 - Measurements that illustrate how useful subsets of the given rewrite rules are
