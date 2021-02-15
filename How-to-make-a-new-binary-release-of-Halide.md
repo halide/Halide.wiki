@@ -8,7 +8,9 @@ Halide now uses SemVer.
 
 3. Download all stuff for a Halide release:
 
-  `wget -nd --directory-prefix="${COMMIT}" -r --no-parent --no-clobber -A "*${COMMIT}*" https://buildbot.halide-lang.org/`
+```
+wget -nd --directory-prefix="${COMMIT}" -r --no-parent --no-clobber -A "*${COMMIT}*" https://buildbot.halide-lang.org/
+```
 
 The platforms we support are linux-32, linux-64, arm32, arm64, mac-64, win-32 and win-64. You want the most recent llvm release version for each platform, or failing that, trunk. For windows you only want the ones tagged “distro”. So go ahead and delete the others. This should leave you with 7 tgz/zip files (one per platform). 
 
