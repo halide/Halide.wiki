@@ -1,0 +1,32 @@
+## Detailed Description
+
+The [apps folder](https://github.com/halide/Halide) in the Halide repository already contains a list of applications. This project seeks to expand the list of applications by including new image processing, computer vision, deep learning, and physics simulation pipelines. We want to use these applications for benchmarking the Halide compiler, training the cost model of our machine learning based autoschedulers, demonstrating the capability of Halide, and understanding our compiler passes.
+
+We plan to implement a subset of the following algorithms in Halide:
+- Edge-aware image filtering: [Fast guided filter](http://kaiminghe.com/eccv10/), [Domain transform filter](https://www.inf.ufrgs.br/~eslgastal/DomainTransform/), [Adaptive manifold filter](https://www.inf.ufrgs.br/~eslgastal/AdaptiveManifolds/)
+- Deep learning architectures: [Transformer](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory)
+- Fluid simulation: [Stable fluids](http://www.intpowertechcorp.com/GDC03.pdf), [Lattice Boltzmann methods](https://medium.com/swlh/create-your-own-lattice-boltzmann-simulation-with-python-8759e8b53b1c)
+- [Convolutional pyramids](https://www.cs.huji.ac.il/labs/cglab/projects/convpyr/)
+
+The student will first study and understand the algorithms (all algorithms above have public code available), then implement the corresponding Halide algorithms. They are encouraged to discuss with Halide developers and come up with new algorithms to implement.
+
+## Expected Outcomes
+
+- Implement at least two of the above listed algorithms in Halide, along with baseline Halide schedules.
+
+Optional stretch goal(s):
+- Implement more algorithms.
+- Optimize the schedules for both CPUs and GPUs.
+- Test existing Halide autoschedulers on these algorithms and compare to manual schedules.
+
+## Required Skills
+
+Depending on the types of applications to implement. Basic knowledge of computer vision, computer graphics, or linear algebra are preferred but not required.
+
+## Difficulty Level
+
+Easy if the student is already familiar with the algorithms above. Medium if not.
+
+## Mentors
+
+@BachiLi (Tzu-Mao Li)
