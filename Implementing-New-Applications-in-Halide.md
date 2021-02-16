@@ -29,4 +29,4 @@ Easy if the student is already familiar with the algorithms above. Medium if not
 
 ## Mentors
 
-@BachiLi (Tzu-Mao Li)
+[@BachiLi] (Tzu-Mao Li)
