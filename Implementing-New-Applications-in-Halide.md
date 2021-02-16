@@ -1,6 +1,6 @@
 ## Detailed Description
 
-The [apps folder](https://github.com/halide/Halide) in the Halide repository already contains a list of applications. This project seeks to expand the list of applications by including new image processing, computer vision, deep learning, and physics simulation pipelines. We want to use these applications for benchmarking the Halide compiler, training the cost model of our machine learning based autoschedulers, demonstrating the capability of Halide, and understanding our compiler passes.
+The [apps folder](https://github.com/halide/Halide/tree/master/apps) in the Halide repository already contains a list of applications. This project seeks to expand the list of applications by including new image processing, computer vision, deep learning, and physics simulation pipelines. We want to use these applications for benchmarking the Halide compiler, training the cost model of our machine learning based autoschedulers, demonstrating the capability of Halide, and understanding our compiler passes.
 
 We plan to implement a subset of the following algorithms in Halide:
 - Edge-aware image filtering: [Fast guided filter](http://kaiminghe.com/eccv10/), [Domain transform filter](https://www.inf.ufrgs.br/~eslgastal/DomainTransform/), [Adaptive manifold filter](https://www.inf.ufrgs.br/~eslgastal/AdaptiveManifolds/)
