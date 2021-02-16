@@ -12,7 +12,7 @@ The student will first study and understand the algorithms (all algorithms above
 
 ## Expected Outcomes
 
-- Implement at least two of the above listed algorithms in Halide, along with baseline Halide schedules.
+- Implement at least two of the above listed algorithms in Halide, along with baseline Halide CPU schedules.
 
 Optional stretch goal(s):
 - Implement more algorithms.
