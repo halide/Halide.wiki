@@ -17,7 +17,7 @@ The student will first study and understand the algorithms (all algorithms above
 Optional stretch goal(s):
 - Implement more algorithms.
 - Optimize the schedules for both CPUs and GPUs.
-- Test existing Halide autoschedulers on these algorithms and compare to manual schedules.
+- Test existing Halide autoschedulers on these algorithms and compare to manually written schedules.
 
 ## Required Skills
 
