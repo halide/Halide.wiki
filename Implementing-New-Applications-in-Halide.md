@@ -21,7 +21,8 @@ Optional stretch goal(s):
 
 ## Required Skills
 
-Depends on the types of applications to implement. Basic knowledge of computer vision, computer graphics, or linear algebra are preferred but not required. The students will need to learn to program in Halide.
+Experience in either C++ or Python is required for learning Halide. The students will need to learn to program in Halide.
+Depending on the types of applications to implement, basic knowledge of computer vision, computer graphics, or linear algebra are preferred but not required. 
 
 ## Difficulty Level
 
