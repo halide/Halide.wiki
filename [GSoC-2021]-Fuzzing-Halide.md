@@ -30,4 +30,5 @@ _Stretch goal(s)_:
 * compute_root scheduling: Medium.
 
 ## Mentors
-* [@rootjalex](https://github.com/rootjalex)
+* [@rootjalex](https://github.com/rootjalex) Alexander Root
+* [@abadams](https://github.com/abadams) Andrew Adams
