@@ -1,6 +1,6 @@
 ## Projects
 
-* [[Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium, easy if the student is familiar with web development)
+* [[Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium. Easy if the student is familiar with web development)
 
 * [[Rewrite Rules Evaluation | [GSoC 2021] Rewrite Rules Evaluation]] &mdash; Measure the impact of adding new rules to the term rewriting system in the Halide compiler. (Difficulty: Medium)
 
