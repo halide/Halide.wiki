@@ -1,0 +1,23 @@
+## Detailed Description
+
+This project aims to integrate the Halide compiler with the [Compiler Explorer](https://godbolt.org/). Given a Halide program along with a schedule, we want to visualize the generated code, either in the loopnest form via [print_loop_nest](https://halide-lang.org/docs/class_halide_1_1_func.html#a03f839d9e13cae4b87a540aa618589ae), or in C via the C code generation, or in the target code such as llvm, x86, PTX, or OpenCL. We imagine this would be useful for exploring different schedules when writing Halide programs, and for debugging the Halide compiler. See #4712 for more discussions.
+
+## Expected Outcome
+
+A pull request to the Compiler Explorer [repository](https://github.com/mattgodbolt/compiler-explorer) that adds Halide to the compiler list.
+
+Stretched goal(s):
+- Maps the generated code back to the original Halide program.
+
+## Skills
+
+C++ and web development experience are required.
+
+## Difficulty Level
+
+Hard
+
+## Mentor
+
+* [@alexreinking](https://github.com/alexreinking) (Alex Reinking)
+* [@jrk](https://github.com/jrk) (Jonathan Ragan-Kelley)
