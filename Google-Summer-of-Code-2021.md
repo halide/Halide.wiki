@@ -8,4 +8,4 @@
 
 * [[Halide Code Generation For More Languages]] &mdash; Generate headers and libraries for languages such as Swift, Rust, Julia, and .NET so we can call Halide code in these languages. (Difficulty: Medium)
 
-* [[Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide.
+* [[Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
