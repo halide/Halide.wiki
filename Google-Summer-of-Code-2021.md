@@ -1,7 +1,9 @@
 ## Projects
 
-* [[Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time.
+* [[Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium, easy if the student is familiar with web development)
 
-* [[Rewrite Rules Evaluation | [GSoC 2021] Rewrite Rules Evaluation]] &mdash; Measure the impact of adding new rules to the term rewriting system in the Halide compiler.
+* [[Rewrite Rules Evaluation | [GSoC 2021] Rewrite Rules Evaluation]] &mdash; Measure the impact of adding new rules to the term rewriting system in the Halide compiler. (Difficulty: Medium)
 
-* [[Implementing New Applications in Halide]] &mdash; Expand Halide's [application folder](https://github.com/halide/Halide/tree/master/apps)  by adding new filters, deep learning architectures, and physics simulation algorithms.
+* [[Implementing New Applications in Halide]] &mdash; Expand Halide's [application folder](https://github.com/halide/Halide/tree/master/apps)  by adding new filters, deep learning architectures, and physics simulation algorithms. (Difficulty: Medium, easy if the student is already familiar with the algorithms.)
+
+* [[Halide Code Generation For More Languages]] &mdash; Generate headers and libraries for languages such as Swift, Rust, Julia, and .NET so we can call Halide code in these languages. (Difficulty: Medium)
