@@ -14,7 +14,7 @@
 
 * A-B performance testing for a proposed compiler change.
 
-* Python code caching (#5605)
+* Python code caching ([#5605](https://github.com/halide/Halide/issues/5605))
 
 * Fuzzing the Halide compiler
 
