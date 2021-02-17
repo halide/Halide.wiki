@@ -7,6 +7,7 @@ We plan to implement a subset of the following algorithms in Halide:
 - Deep learning architectures: [Transformer](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory), [NeRF](https://www.matthewtancik.com/nerf)
 - Fluid simulation: [Stable Fluids](https://www.asu.edu/courses/che331/cfd_games.pdf), [Lattice Boltzmann Methods](https://medium.com/swlh/create-your-own-lattice-boltzmann-simulation-with-python-8759e8b53b1c)
 - [Convolutional Pyramids](https://www.cs.huji.ac.il/labs/cglab/projects/convpyr/) (including the training part using Halide's automatic differentiation feature)
+- Feature detection: [SURF](https://docs.opencv.org/master/df/dd2/tutorial_py_surf_intro.html), [ORB](https://docs.opencv.org/master/d1/d89/tutorial_py_orb.html)
 
 The student will first study and understand the algorithms (all algorithms above have public code available), then implement the corresponding Halide algorithms. They are encouraged to discuss with Halide developers and come up with new algorithms to implement.
 
