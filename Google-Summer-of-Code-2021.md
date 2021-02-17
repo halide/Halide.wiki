@@ -1,12 +1,12 @@
 ## Projects
 
-* [[Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium. Easy if the student is familiar with web development)
+* [[Performance Tracking in CI | [GSoC 2021] Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium. Easy if the student is familiar with web development)
 
 * [[Rewrite Rules Evaluation | [GSoC 2021] Rewrite Rules Evaluation]] &mdash; Measure the impact of adding new rules to the term rewriting system in the Halide compiler. (Difficulty: Medium)
 
-* [[Implementing New Applications in Halide]] &mdash; Expand Halide's [application folder](https://github.com/halide/Halide/tree/master/apps)  by adding new filters, deep learning architectures, and physics simulation algorithms. (Difficulty: Medium. Easy if the student is already familiar with the algorithms.)
+* [[Implementing New Applications in Halide | [GSoC 2021] Implementing New Applications in Halide]] &mdash; Expand Halide's [application folder](https://github.com/halide/Halide/tree/master/apps)  by adding new filters, deep learning architectures, and physics simulation algorithms. (Difficulty: Medium. Easy if the student is already familiar with the algorithms.)
 
-* [[Halide Code Generation For More Languages]] &mdash; Generate headers and libraries for languages such as Swift, Rust, Julia, and .NET so we can call Halide code in these languages. (Difficulty: Medium)
+* [[Halide Code Generation For More Languages | [GSoC 2021] Halide Code Generation For More Languages]] &mdash; Generate headers and libraries for languages such as Swift, Rust, Julia, and .NET so we can call Halide code in these languages. (Difficulty: Medium)
 
 * [[Compiler Explorer for Halide | [GSoC 2021] Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
 
