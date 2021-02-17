@@ -10,13 +10,13 @@
 
 * [[Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
 
+* [[Fuzzing the Halide compiler | [GSoC 2021] Fuzzing Halide]] &mdash; Add fuzzing tests (and bug fixes) for various parts of the Halide compiler. (3 project descriptions, Medium and Hard)
+
 * Set up GPGPU-Sim for testing.
 
 * A-B performance testing for a proposed compiler change.
 
 * Python code caching ([#5605](https://github.com/halide/Halide/issues/5605))
-
-* Fuzzing the Halide compiler
 
 * Define-your-own project (potential ideas: autoschedulers, new Python frontends, modularity through a first-class `define_extern`)
 
