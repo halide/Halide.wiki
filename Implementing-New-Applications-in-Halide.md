@@ -5,7 +5,7 @@ The [apps folder](https://github.com/halide/Halide/tree/master/apps) in the Hali
 We plan to implement a subset of the following algorithms in Halide:
 - Edge-aware image filtering: [Fast Guided Filter](http://kaiminghe.com/eccv10/), [Domain Transform Filter](https://www.inf.ufrgs.br/~eslgastal/DomainTransform/), [Adaptive Manifold Filter](https://www.inf.ufrgs.br/~eslgastal/AdaptiveManifolds/)
 - Deep learning architectures: [Transformer](https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)), [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory), [NeRF](https://www.matthewtancik.com/nerf)
-- Fluid simulation: [Stable Fluids](http://www.intpowertechcorp.com/GDC03.pdf), [Lattice Boltzmann Methods](https://medium.com/swlh/create-your-own-lattice-boltzmann-simulation-with-python-8759e8b53b1c)
+- Fluid simulation: [Stable Fluids](https://www.asu.edu/courses/che331/cfd_games.pdf), [Lattice Boltzmann Methods](https://medium.com/swlh/create-your-own-lattice-boltzmann-simulation-with-python-8759e8b53b1c)
 - [Convolutional Pyramids](https://www.cs.huji.ac.il/labs/cglab/projects/convpyr/) (including the training part using Halide's automatic differentiation feature)
 
 The student will first study and understand the algorithms (all algorithms above have public code available), then implement the corresponding Halide algorithms. They are encouraged to discuss with Halide developers and come up with new algorithms to implement.
