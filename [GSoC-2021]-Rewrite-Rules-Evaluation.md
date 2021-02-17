@@ -32,5 +32,5 @@ Medium
 
 ## Mentors
 
-* [@rootjalex](https://github.com/rootjalex)
-* [@abadams](https://github.com/abadams)
+* [@rootjalex](https://github.com/rootjalex) (Alexander Root)
+* [@abadams](https://github.com/abadams) (Andrew Adams)
