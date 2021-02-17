@@ -8,7 +8,7 @@
 
 * [[Halide Code Generation For More Languages]] &mdash; Generate headers and libraries for languages such as Swift, Rust, Julia, and .NET so we can call Halide code in these languages. (Difficulty: Medium)
 
-* [[Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
+* [[Compiler Explorer for Halide | [GSoC 2021] Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
 
 * [[Fuzzing the Halide compiler | [GSoC 2021] Fuzzing Halide]] &mdash; Add fuzzing tests (and bug fixes) for various parts of the Halide compiler. (3 project descriptions, Medium and Hard)
 
