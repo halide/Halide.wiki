@@ -14,8 +14,10 @@
 
 * [[A (Better) Interactive Viewer for Halide Pseudocode | [GSoC 2021] A (Better) Interactive Viewer for Halide Pseudocode]] &mdash; Improve our ability to inspect generated Halide pseudocode as an interactive web page. (Difficulty: Medium)
 
-* Set up GPGPU-Sim for testing.
-
+<!--
 * Python code caching ([#5605](https://github.com/halide/Halide/issues/5605))
+
+* Set up GPGPU-Sim for testing.
+-->
 
 * Define-your-own project (potential ideas: autoschedulers, new Python frontends, modularity through a first-class `define_extern`)
