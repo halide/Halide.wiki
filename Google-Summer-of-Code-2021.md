@@ -18,5 +18,6 @@
 
 * Python code caching ([#5605](https://github.com/halide/Halide/issues/5605))
 
-* Define-your-own project (potential ideas: autoschedulers, new Python frontends, modularity through a first-class `define_extern`)
+* Modernize the Halide IR to HTML rendering (#5756)
 
+* Define-your-own project (potential ideas: autoschedulers, new Python frontends, modularity through a first-class `define_extern`)
