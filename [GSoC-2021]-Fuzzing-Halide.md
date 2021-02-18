@@ -6,7 +6,7 @@ We have had a lot of success with fuzzing different components of the Halide com
 * The Halide frontend 
     * Random generation of pipelines (and possibly schedules) to detect errors - the Halide frontend should only ever trigger user errors, not internal errors.
 * compute_root scheduling compilation times
-    * Random generation of pipelines should be scheduled as compute_root, and fuzzing would ensure that compilation (Halide’s code generation) completes within a reasonable amount of time.
+    * Random generation and compilation of pipelines with every Func scheduled as compute_root. Fuzzing would ensure that compilation (Halide’s code generation) completes within a reasonable amount of time for these simple schedules. A wider space of schedules could be added over time (e.g. those produced by an autoscheduler).
 
 We have a random pipeline generator already, and our autoscheduler(s) can be used to randomly generate a subset of correct schedules.
 
