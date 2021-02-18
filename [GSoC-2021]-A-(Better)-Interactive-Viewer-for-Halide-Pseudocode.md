@@ -9,6 +9,10 @@ Part of the Halide development loop is reading pseudocode of the generated pipel
 * Make the "html" generator output more useful for understanding what the compiler has done on complex code.
 * Produce html that renders quickly, even for very large pipelines.
 
+## Stretch goals
+
+* A syntax highlighting mode for any major text editor (e.g. emacs, sublime, vscode) that renders the existing text version of the output nicely.
+
 ## Skills
 
 * Web development / JavaScript
