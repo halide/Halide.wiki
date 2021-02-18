@@ -6,7 +6,7 @@ This project aims to integrate the Halide compiler with the [Compiler Explorer](
 
 A pull request to the Compiler Explorer [repository](https://github.com/mattgodbolt/compiler-explorer) that adds Halide to the compiler list.
 
-Stretched goal(s):
+Stretch goal(s):
 - Maps the generated code back to the original Halide program.
 
 ## Skills
