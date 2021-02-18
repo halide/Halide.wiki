@@ -16,6 +16,7 @@ We have a random pipeline generator already, and our autoscheduler(s) can be use
     * Parallel runtime: detection of any possible deadlock for valid schedules.
     * Halide frontend: detection of internal errors/crashes that should be presented as user errors.
     * compute_root scheduling: generation of pipelines that cause Halide code generation to take much longer than it should.
+
 _Stretch goal(s)_:
 * Fixes for detected bugs.
 * A random schedule generator that does not use existing autoscheduler schedule exploration, in order to explore a larger subset of valid schedules.
