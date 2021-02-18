@@ -10,7 +10,7 @@
 
 * [[Compiler Explorer for Halide | [GSoC 2021] Compiler Explorer for Halide]] &mdash; Integrate Halide with [Compiler Explorer](https://godbolt.org/) for visualizing the code generation for Halide. (Difficulty: Hard)
 
-* [[Fuzzing the Halide compiler | [GSoC 2021] Fuzzing Halide]] &mdash; Add fuzzing tests (and bug fixes) for various parts of the Halide compiler. (3 project descriptions, Medium and Hard)
+* [[Fuzzing the Halide compiler | [GSoC 2021] Fuzzing Halide]] &mdash; Add fuzzing tests (and bug fixes) for various parts of the Halide compiler. (**3 project descriptions**, Medium and Hard)
 
 * [[A (Better) Interactive Viewer for Halide Pseudocode | [GSoC 2021] A (Better) Interactive Viewer for Halide Pseudocode]] &mdash; Improve our ability to inspect generated Halide pseudocode as an interactive web page. (Difficulty: Medium)
 
