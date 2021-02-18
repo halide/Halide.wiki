@@ -12,12 +12,10 @@
 
 * [[Fuzzing the Halide compiler | [GSoC 2021] Fuzzing Halide]] &mdash; Add fuzzing tests (and bug fixes) for various parts of the Halide compiler. (3 project descriptions, Medium and Hard)
 
+* [[A (Better) Interactive Viewer for Halide Pseudocode | [GSoC 2021] Improve Stmt To Html]] &mdash; Improve our ability to inspect generated Halide pseudocode as an interactive web page. (Difficulty: Medium)
+
 * Set up GPGPU-Sim for testing.
 
-* A-B performance testing for a proposed compiler change.
-
 * Python code caching ([#5605](https://github.com/halide/Halide/issues/5605))
-
-* Modernize the Halide IR to HTML rendering ([#5756](https://github.com/halide/Halide/issues/5756))
 
 * Define-your-own project (potential ideas: autoschedulers, new Python frontends, modularity through a first-class `define_extern`)
