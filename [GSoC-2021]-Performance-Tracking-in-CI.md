@@ -24,7 +24,7 @@ _Stretch goals_ include:
 * Git
 * Web development / JavaScript
   * Some application framework (ideally [Svelte](https://svelte.dev/) or [Vue](https://vuejs.org/))
-  * Some visualization framework (eg. [d3](https://d3js.org/))
+  * Some visualization framework (eg. [ECharts](https://echarts.apache.org) or [d3](https://d3js.org/))
 
 ## Difficulty level
 
