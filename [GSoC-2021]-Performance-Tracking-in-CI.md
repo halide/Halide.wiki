@@ -30,6 +30,10 @@ _Stretch goals_ include:
 
 **Medium**, maybe Easy if you have significant web development experience.
 
+## Resources
+
+The source code for the buildbots is available here: https://github.com/halide/build_bot
+
 ## Mentors
 
 * [@alexreinking](https://github.com/alexreinking)
