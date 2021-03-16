@@ -34,6 +34,20 @@ _Stretch goals_ include:
 
 The source code for the buildbots is available here: https://github.com/halide/build_bot
 
+## Application materials
+
+When reaching out to apply for this project, please include the following:
+
+1. A web development portfolio, including:
+  a. Links to published websites you have either developed yourself or contributed to significantly.
+  b. A link to the website's sources, if possible.
+2. Source code samples in Python, ie. links to a GitHub repo with clear contributions
+3. Source code samples in JavaScript, ie. links to a GitHub repo with clear contributions
+
+We will likely ask you, as part of your application, to write a small sample web application.
+
+Applications that are missing any of the above items will not be considered.
+
 ## Mentors
 
 * [@alexreinking](https://github.com/alexreinking)
