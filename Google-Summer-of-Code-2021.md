@@ -1,3 +1,7 @@
+## Applying to a project
+
+If you are interested in one of the projects below, please send an email to halide-gsoc2021-mentors@mit.edu with the name of the project in the subject line. Be sure to look at each page for specific application details.
+
 ## Projects
 
 * [[Performance Tracking in CI | [GSoC 2021] Performance Tracking in CI]] &mdash; Create a web app that integrates with our buildbot infrastructure to track the performance of many aspects of Halide over time. (Difficulty: Medium. Easy if the student is familiar with web development)
