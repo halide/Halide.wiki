@@ -46,7 +46,7 @@ When reaching out to apply for this project, please include the following:
 
 We will likely ask you, as part of your application, to write a small sample web application.
 
-Applications that are missing any of the above items will not be considered.
+**Incomplete applications will not be considered.**
 
 ## Mentors
 
