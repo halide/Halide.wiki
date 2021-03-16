@@ -11,11 +11,22 @@ Stretch goal(s):
 
 ## Skills
 
-C++ and web development experience are required.
+C++ and web development experience (NodeJS, ES6) are required.
 
 ## Difficulty Level
 
 Hard
+
+## Application materials
+
+When reaching out to apply for this project, please include the following:
+
+1. Source code samples in C++, ie. links to a GitHub repo with clear contributions.
+2. Source code samples in JavaScript (ES6), ie. links to a GitHub repo with clear contributions.
+
+We might ask you, as part of your application, to complete a short coding challenge.
+
+**Incomplete applications will not be considered.**
 
 ## Mentor
 
