@@ -39,8 +39,8 @@ The source code for the buildbots is available here: https://github.com/halide/b
 When reaching out to apply for this project, please include the following:
 
 1. A web development portfolio, including:
-  a. Links to published websites you have either developed yourself or contributed to significantly.
-  b. A link to the website's sources, if possible.
+    1. Links to published websites you have either developed yourself or contributed to significantly.
+    2. A link to the website's sources, if possible.
 2. Source code samples in Python, ie. links to a GitHub repo with clear contributions
 3. Source code samples in JavaScript, ie. links to a GitHub repo with clear contributions
 
