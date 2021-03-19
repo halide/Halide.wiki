@@ -1,6 +1,4 @@
-## Applying to a project
-
-If you are interested in one of the projects below, please send an email to halide-gsoc2021-mentors@mit.edu with the name of the project in the subject line. **Be sure to look at each page for specific application details.**
+### **If you are interested in one of the projects below, please send an email to halide-gsoc2021-mentors@mit.edu with the name of the project in the subject line. _Be sure to look at each page for specific application details._**
 
 ## Projects
 
