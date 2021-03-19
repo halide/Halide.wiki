@@ -51,4 +51,4 @@ We will likely ask you, as part of your application, to write a small sample web
 ## Mentors
 
 * [@alexreinking](https://github.com/alexreinking)
-* [@steven-johnson](https://github.com/steven-johnson)?
+* [@steven-johnson](https://github.com/steven-johnson)
