@@ -12,11 +12,11 @@ Then create a branch off of this commit named `release/${Halide_VERSION_MAJOR}.x
 
 ## Step 2: Bump the major version
 
-In `CMakeLists.txt`, there is a version number listed at the top, in the call to `project`. Increase this to `(${Halide_VERSION_MAJOR}+1).0.0`. Open a PR (e.g. #6040). No need for buildbot testing here.
+In `CMakeLists.txt`, there is a version number listed at the top, in the call to `project`. Increase this to `(${Halide_VERSION_MAJOR}+1).0.0`. Open a PR (e.g. [#6040]). No need for buildbot testing here.
 
 ## Step 3: Update the buildbot master
 
-The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See halide/build_bot#191 for an example. Get that merged and restart the build-master (currently only @steven-johnson can do this).
+The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See [halide/build_bot#191] for an example. Get that merged and restart the build-master (currently only @steven-johnson can do this).
 
 ## Step 4: Write a change-log for the release
 
@@ -45,8 +45,12 @@ From the repo homepage, there should be a place to add a new release. The tag sh
 
 ## Step 7: Let people know!
 
-Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: https://github.com/halide/Halide/issues/4660
+Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
 
 # Minor or patch version
 
 To-do
+
+[#4660]: https://github.com/halide/Halide/issues/4660
+[#6040]: https://github.com/halide/Halide/issues/6040
+[halide/build_bot#191]: https://github.com/halide/build_bot/issues/191
