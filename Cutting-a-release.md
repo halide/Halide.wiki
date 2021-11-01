@@ -77,7 +77,7 @@ cd tutorials/ && bash ./gen_tutorials.sh `ls ~/my_halide_dir/tutorial/*.{cpp,sh}
 
 Again, this is likely to require running from a Linux box. You must have `highlight` installed.
 
-# Step 8: Update documentation
+## Step 8: Update documentation
 
 Again in the halide.github.com repo do:
 
