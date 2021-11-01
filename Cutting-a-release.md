@@ -59,7 +59,38 @@ Begin drafting a new release here: https://github.com/halide/Halide/releases/new
 
 The tag should be `v${Halide_VERSION}`. Paste in the change-log you wrote in Step 4 and upload the binaries you got in Step 5. Now you're set!
 
-## Step 7: Let people know!
+## Step 7: Update the tutorial
+
+In the Halide repo, sync to `${COMMIT}`, then:
+
+```
+make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh
+```
+
+This script requires `gdb`, so running on Linux is much easier than macOS. Also note you must have functioning OpenCL installed.
+
+In the halide.github.com repo:
+
+```
+cd tutorials/ && bash ./gen_tutorials.sh `ls ~/my_halide_dir/tutorial/*.{cpp,sh}`
+``` 
+
+Again, this is likely to require running from a Linux box. You must have `highlight` installed.
+
+# Step 8: Update documentation
+
+Again in the halide.github.com repo do:
+
+```
+$ git rm -r docs
+$ make -C path_to_halide doc 
+$ cp -r path_to_halide/doc docs
+$ git add docs
+```
+
+Sanity check the docs and tutorials by opening docs/index.html and tutorials/tutorial_introduction.html in a browser
+
+## Step 9: Let people know!
 
 Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
 
