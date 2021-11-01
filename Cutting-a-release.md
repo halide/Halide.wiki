@@ -18,30 +18,46 @@ In `CMakeLists.txt`, there is a version number listed at the top, in the call to
 
 The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See [halide/build_bot#191] for an example. Get that merged and restart the build-master (currently only @steven-johnson can do this).
 
+It might be necessary to force-schedule the packaging builds.
+
 ## Step 4: Write a change-log for the release
 
-Look through the git history for a list of changes and write a change-log while you wait for...
+Look through the git history for a list of changes and write a change-log while you wait for the buildbots to run.
+
+A useful command is:
+
+```
+$ git log --no-merges --oneline ${PREVIOUS_RELEASE}..${COMMIT}
+```
 
 ## Step 5: Get the binaries from the buildbots
 
 Some time after updating the buildbot master, there should be new binaries ready for Halide. You should expect to see:
 
 ```
-Halide-${Halide_VERSION}-arm-32-linux-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-arm-64-linux-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-arm-64-osx-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-x86-32-linux-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-x86-32-windows-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-x86-64-linux-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-x86-64-osx-${GIT_COMMIT_HASH}
-Halide-${Halide_VERSION}-x86-64-windows-${GIT_COMMIT_HASH}
+Halide-${Halide_VERSION}-arm-32-linux-${COMMIT}
+Halide-${Halide_VERSION}-arm-64-linux-${COMMIT}
+Halide-${Halide_VERSION}-arm-64-osx-${COMMIT}
+Halide-${Halide_VERSION}-x86-32-linux-${COMMIT}
+Halide-${Halide_VERSION}-x86-32-windows-${COMMIT}
+Halide-${Halide_VERSION}-x86-64-linux-${COMMIT}
+Halide-${Halide_VERSION}-x86-64-osx-${COMMIT}
+Halide-${Halide_VERSION}-x86-64-windows-${COMMIT}
 ```
 
-Download these and then...
+Download these via
+
+```
+$ wget -nd --directory-prefix="${COMMIT}" -r --no-parent --no-clobber -A "*${COMMIT}*" https://buildbot.halide-lang.org/
+```
+
+This will save all eight archives to a directory named `$COMMIT`.
 
 ## Step 6: Create a new GitHub release
 
-From the repo homepage, there should be a place to add a new release. The tag should be `v${Halide_VERSION}`. Paste in the change-log you wrote in Step 4 and upload the binaries you got in Step 5. Now you're set!
+Begin drafting a new release here: https://github.com/halide/Halide/releases/new
+
+The tag should be `v${Halide_VERSION}`. Paste in the change-log you wrote in Step 4 and upload the binaries you got in Step 5. Now you're set!
 
 ## Step 7: Let people know!
 
