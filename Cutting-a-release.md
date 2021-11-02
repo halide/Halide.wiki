@@ -72,10 +72,18 @@ This script requires `gdb`, so running on Linux is much easier than macOS. Also 
 In the halide.github.com repo:
 
 ```
-cd tutorials/ && bash ./gen_tutorials.sh `ls ~/my_halide_dir/tutorial/*.{cpp,sh}`
+cd tutorials/ && bash ./gen_tutorials.sh $(ls /path/to/halide/tutorial/*.{cpp,sh})
 ``` 
 
 Again, this is likely to require running from a Linux box. You must have `highlight` installed.
+
+Sanity-check the tutorials by opening tutorials/tutorial_introduction.html in a browser
+
+Finally, commit the result:
+
+```
+git commit -am "Regenerate tutorials for Halide ${Halide_VERSION}"
+```
 
 **TODO:** convert these steps to CMake.
 
@@ -85,18 +93,22 @@ Again in the halide.github.com repo do:
 
 ```
 $ git rm -r docs
-$ make -C path_to_halide doc 
-$ cp -r path_to_halide/doc docs
+$ make -C /path/to/halide doc 
+$ cp -r /path/to/halide/share/doc/Halide docs
 $ git add docs
 ```
 
-Sanity check the docs and tutorials by opening docs/index.html and tutorials/tutorial_introduction.html in a browser
+Sanity check the docs and tutorials by opening docs/index.html in a browser
 
-## Step 9: Update the home-page and readme
+Finally, commit the result:
 
-Again in the halide.github.com repo, update `index.html` with the new version number and a link to the GitHub release from step 6.
+```
+git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
+```
 
-In the main repo, do the same in `README.md` and open a PR.
+## Step 9: Update the README
+
+In the main repo, open a PR updating the `README.md` file with the new version number and a link to the GitHub release from step 6.
 
 ## Step 10: Let people know!
 
