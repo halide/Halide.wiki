@@ -4,6 +4,12 @@ This document details the instructions for cutting a new release of Halide.
 
 Let `Halide_VERSION` be the version to be released. Similarly let `Halide_VERSION_{MAJOR,MINOR,PATCH}` refer to the major, minor, and patch versions. Since this a major version release, `Halide_VERSION_MINOR` and `Halide_VERSION_PATCH` should be `0`.
 
+## Step 0: Update the version in the repo
+
+In the main repo, make sure `README.md` has the new version number. Make sure this has happened some time before the release commit.
+
+Double check that the version number in `CMakeLists.txt` is correct, too... should have been updated last time (in step 2).
+
 ## Step 1: Create a new release branch
 
 First, you will want to check-out the commit that will constitute the release. Ideally, this will be the `HEAD` of `master` (soon to be `main`), but might come earlier in the history if the release is delayed.
@@ -106,11 +112,7 @@ Finally, commit the result:
 git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
 ```
 
-## Step 9: Update the README
-
-In the main repo, open a PR updating the `README.md` file with the new version number and a link to the GitHub release from step 6.
-
-## Step 10: Let people know!
+## Step 9: Let people know!
 
 Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
 
