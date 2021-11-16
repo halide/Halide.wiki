@@ -134,9 +134,11 @@ Update the version in the repo to the next point-release.  If the changes are me
 
 In the main repo, make sure `README.md` has the new version number. Make sure this has happened some time before the release commit.
 
-Double check that the version number in `CMakeLists.txt` is correct, too ...
+Double check that the version number in `CMakeLists.txt` is correct, too! This will label the build products accordingly.
 
 Open a pull request to merge these changes into the release branch (eg [#5734]). Don't squash the commit logs during the PR to make it easier to backtrack!
+
+As part of the pull request, the build bots will create the binary build products using the version label updated in the CMakeLists.txt.  After all changes are approved and the build and tests succeed, these binaries can be used for the release notes (steps 3-6).
 
 ## Steps 3, 4, 5, 6: 
 
