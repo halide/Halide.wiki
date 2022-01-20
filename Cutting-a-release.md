@@ -142,7 +142,7 @@ As part of the pull request, the build bots will create the binary build product
 
 ## Steps 3, 4, 5, 6: 
 
-Same as above for a new major release.  Docs and tutorials should only be regenerated if there are significant documentation changes.
+Same as above for a new major release. You can skip step 3 because no LLVM versions were changed. Docs and tutorials should only be regenerated if there are significant documentation changes.
 
 ## Step 7: Let people know!
 
