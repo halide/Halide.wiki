@@ -32,7 +32,7 @@ becomes:
     Input<Buffer<uint8_t>> input{"input", 2};
 
 This allows you (in comparison to an `Input<Func>`) to access the width and
-height of the buffer through `input.dim(0).extend()` and `input.dim(1).extend()`.
+height of the buffer through `input.dim(0).extent()` and `input.dim(1).extent()`.
 
 It is an error for a Generator to declare both `Input<>` and `Param<>` or
 `ImageParam` (i.e.: if you use `Input<>` you may not use the previous syntax).
