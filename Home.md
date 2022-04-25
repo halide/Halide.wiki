@@ -7,6 +7,7 @@
 - [[Minimal JIT compiled example]]
 - [[Minimal AOT compiled example]]
 - [[Minimal GPU example]]
+- [[Getting started on Ubuntu 22.04 LTS]]
 
 ### For contributors
 - [[Setting up on Ubuntu 20.04 LTS]]
