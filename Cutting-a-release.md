@@ -73,7 +73,7 @@ In the Halide repo, sync to `${COMMIT}`, then:
 make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh
 ```
 
-This script requires `gdb`, so running on Linux is much easier than macOS. Also note you must have functioning OpenCL installed.
+This script requires `gdb`, so running on Linux is much easier than macOS. Also note you must have functioning OpenCL installed. (Don't forget to use the correct version of LLVM!)
 
 In the halide.github.com repo:
 
