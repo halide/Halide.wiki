@@ -100,7 +100,7 @@ Again in the halide.github.com repo do:
 ```
 $ git rm -r docs
 $ make -C /path/to/halide doc 
-$ cp -r /path/to/halide/share/doc/Halide docs
+$ cp -r /path/to/halide/share/doc/Halide/ docs
 $ git add docs
 ```
 
