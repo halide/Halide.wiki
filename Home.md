@@ -10,6 +10,7 @@
 - [[Getting started on Ubuntu 22.04 LTS]]
 
 ### For contributors
+- [[System Architecture]]
 - [[Setting up on Ubuntu 20.04 LTS]]
 - [[Setting up on macOS Catalina]]
 - [[Cutting a release]]
