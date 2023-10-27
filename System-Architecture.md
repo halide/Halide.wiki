@@ -22,7 +22,8 @@ The generated runtime libraries are target specific, but they are generated with
 
 ## Generators
 
-To simplify AOT compilation, a C++ template class is provided that defines a common interface for `Generators` (see [tutorial 15](https://github.com/halide/Halide/blob/main/tutorial/lesson_15_generators.cpp)). There is an equivalent interface for Python as well (see [README_python.md](https://github.com/halide/Halide/blob/main/README_python.md#halide-generators-in-python)).
+To simplify AOT compilation, a C++ template class is provided that defines a common interface for `Generators` (see [tutorial 15](https://github.com/halide/Halide/blob/main/tutorial/lesson_15_generators.cpp)). The generator interface handles all of the inputs/outputs/params declarations as well as the algorithm and schedule definitions in a standalone class. A pipeline registration system is used to map the template class definition to a specific generator instance.  Multiple generator classes can be compiled together with [tools/RunGenMain.cpp](https://github.com/halide/Halide/blob/main/tools/RunGenMain.cpp)) to create a specialized binary executable capable of generating code for any registered pipeline for any supported Halide target.  There is an equivalent interface for Python as well (see [README_python.md](https://github.com/halide/Halide/blob/main/README_python.md#halide-generators-in-python)).
+
 
 
 
