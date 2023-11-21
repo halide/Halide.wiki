@@ -12,7 +12,7 @@ There are several possible types of bugs, with their own typical causes and pref
 	</tr>
 	<tr>
 		<td>Program runs as expected, but output is incorrect.</td>
-		<td>Algorithm bug</td> 
+		<td>Algorithm bug, or race-condition allowed in schedule, or buffers not marked as dirty when working with GPU</td> 
 		<td><a href="#printing">printing</a>, <a href="#tracing">tracing</a></td>
 	</tr>
 	<tr>
