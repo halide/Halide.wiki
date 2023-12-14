@@ -8,8 +8,8 @@
   * `Func::partition()` and friends: Set the loop partition policy, which controls how/whether a loop is split into three loops (prologue/steady-state/epilogue). Loop partitioning can be useful to optimize boundary conditions (e.g. clamp_edge).
   * `Func::hoist_storage()` and friends: allows a functions's storage to be moved to a given loop level. Unlike `Func::store_at()`, no optimizations are triggered (e.g. sliding window).
 * New `TailStrategy` options for for existing scheduling directives:
-  * `ShiftInwardsAndBlend`: Equivalent to ShiftInwards, but protects values that would be re-evaluated by loading the memory location that would be stored to, modifying only the elements not contained within the overlap, and then storing the blended result.
-  * `RoundUpAndBlend`: Equivalent to RoundUp, but protects values that would be written beyond the end by loading the memory location that would be stored to, modifying only the elements within the region being computed, and then storing the blended result.
+  * `ShiftInwardsAndBlend`: Equivalent to ShiftInwards, but protects values that would be re-evaluated by loading the memory location that would be stored to, modifying only the elements not contained within the overlap, and then storing the blended result. Unlike ShiftInwards, this is valid to use in update definitions.
+  * `RoundUpAndBlend`: Equivalent to RoundUp, but protects values that would be written beyond the end by loading the memory location that would be stored to, modifying only the elements within the region being computed, and then storing the blended result. Unlike RoundUp, this is valid to use on non-outermost splits in update definitions.
 * Substantially improved performance and display in the VizIR output.
 * Profiler improvements:
   * Substantially nicer text output
