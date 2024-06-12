@@ -15,3 +15,7 @@
 - [[Setting up on Ubuntu 20.04 LTS]]
 - [[Setting up on macOS Catalina]]
 - [[Cutting a release]]
+
+
+### Extras
+- [[Syntax highlighting for Stmt files]]
