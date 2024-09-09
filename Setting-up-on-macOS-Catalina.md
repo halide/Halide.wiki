@@ -7,7 +7,7 @@ This will require you to install Xcode as well as running `xcode-select --instal
 Then, run:
 
 ```
-$ brew install cmake doxygen ninja llvm libpng libjpeg python@3.8
+$ brew install cmake doxygen ninja llvm libpng libjpeg python@3.8 flatbuffers wabt pipx
 ```
 
 From the root of the repository, run:
@@ -18,17 +18,16 @@ $ pip3 install -r python_bindings/requirements.txt
 
 # Build with CMake
 
-The Homebrew LLVM package does not install into a standard path, so CMake will need to be pointed at it. Also note that compiling with GCC on macOS is not supported. From the root of the repository, run:
+When using Homebrew as a dependency manager, we provide a CMake preset:
 
 ```
-$ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local/opt/llvm -S . -B build
-$ cmake --build build
+$ cmake --preset macOS
+$ cmake --build build/macOS
 ```
 
 You can then run tests like so:
 
 
 ```
-$ cd build
-$ ctest
+$ ctest --test-dir build/macOS
 ```
