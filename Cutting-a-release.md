@@ -2,23 +2,29 @@
 
 This document details the instructions for cutting a new release of Halide.
 
-Let `Halide_VERSION` be the version to be released. Similarly let `Halide_VERSION_{MAJOR,MINOR,PATCH}` refer to the major, minor, and patch versions. Since this a major version release, `Halide_VERSION_MINOR` and `Halide_VERSION_PATCH` should be `0`.
+Let `Halide_VERSION` be the version to be released. Similarly let `Halide_VERSION_{MAJOR,MINOR,PATCH}` refer to the major, minor, and patch versions. Since this a major version release, `Halide_VERSION_MINOR` and `Halide_VERSION_PATCH` should be `0`. It might even be helpful to create environment variables while we're doing this, for example:
 
-## Step 0: Update the version in the repo
-
-In the main repo, make sure `README.md` has the new version number. Make sure this has happened some time before the release commit.
-
-Double check that the version number in `CMakeLists.txt` is correct, too... should have been updated last time (in step 2).
+```shell
+export Halide_VERSION="19.0.0"
+export Halide_VERSION_MAJOR="${Halide_VERSION%%.*}"
+```
 
 ## Step 1: Create a new release branch
 
-First, you will want to check-out the commit that will constitute the release. Ideally, this will be the `HEAD` of `master` (soon to be `main`), but might come earlier in the history if the release is delayed.
+First, check-out the commit that will constitute the release. Ideally, this will be the `HEAD` of `main`, but might come earlier in the history if the release is delayed.
 
-Then create a branch off of this commit named `release/${Halide_VERSION_MAJOR}.x`. Push it.
+Create a branch off of this commit named `release/${Halide_VERSION_MAJOR}.x`. Push it.
 
-## Step 2: Bump the major version
+## Step 2: Bump the version on main
 
-In `CMakeLists.txt`, there is a version number listed at the top, in the call to `project`. Increase this to `(${Halide_VERSION_MAJOR}+1).0.0`. Open a PR (e.g. [#6040]). No need for buildbot testing here.
+Switch back to `main` and run [tbump](https://github.com/your-tools/tbump) with the next major version:
+
+```shell
+$ export Halide_NEXT_VERSION="$((Halide_VERSION_MAJOR + 1)).0.0"
+$ tbump "${Halide_NEXT_VERSION}"
+```
+
+This will require bypassing branch protection rules. This is necessary because the tag `tbump` creates must be pushed atomically with the commit.
 
 ## Step 3: Update the buildbot master
 
