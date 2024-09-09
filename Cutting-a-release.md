@@ -4,9 +4,9 @@ This document details the instructions for cutting a new release of Halide.
 
 Let `Halide_VERSION` be the version to be released. Similarly let `Halide_VERSION_{MAJOR,MINOR,PATCH}` refer to the major, minor, and patch versions. Since this a major version release, `Halide_VERSION_MINOR` and `Halide_VERSION_PATCH` should be `0`. It might even be helpful to create environment variables while we're doing this, for example:
 
-```shell
-export Halide_VERSION="19.0.0"
-export Halide_VERSION_MAJOR="${Halide_VERSION%%.*}"
+```console
+$ export Halide_VERSION="19.0.0"
+$ export Halide_VERSION_MAJOR="${Halide_VERSION%%.*}"
 ```
 
 ## Step 1: Create a new release branch
@@ -19,9 +19,33 @@ Create a branch off of this commit named `release/${Halide_VERSION_MAJOR}.x`. Pu
 
 Switch back to `main` and run [tbump](https://github.com/your-tools/tbump) with the next major version:
 
-```shell
+```console
 $ export Halide_NEXT_VERSION="$((Halide_VERSION_MAJOR + 1)).0.0"
 $ tbump "${Halide_NEXT_VERSION}"
+:: Bumping from 19.0.0 to 20.0.0
+=> Would update current version in pyproject.toml
+- pyproject.toml:107 current = "19.0.0"
++ pyproject.toml:107 current = "20.0.0"
+=> Would patch these files
+- CMakeLists.txt:19 VERSION 19.0.0
++ CMakeLists.txt:19 VERSION 20.0.0
+- python_bindings/CMakeLists.txt:2 project(Halide_Python VERSION 19.0.0)
++ python_bindings/CMakeLists.txt:2 project(Halide_Python VERSION 20.0.0)
+- vcpkg.json:3 "version": "19.0.0",
++ vcpkg.json:3 "version": "20.0.0",
+- src/runtime/HalideRuntime.h:26 #define HALIDE_VERSION_MAJOR 19
++ src/runtime/HalideRuntime.h:26 #define HALIDE_VERSION_MAJOR 20
+- src/runtime/HalideRuntime.h:27 #define HALIDE_VERSION_MINOR 0
++ src/runtime/HalideRuntime.h:27 #define HALIDE_VERSION_MINOR 0
+- src/runtime/HalideRuntime.h:28 #define HALIDE_VERSION_PATCH 0
++ src/runtime/HalideRuntime.h:28 #define HALIDE_VERSION_PATCH 0
+=> Would run these git commands
+$ git add --update
+$ git commit --message Bump version to 20.0.0
+$ git tag --annotate --message v20.0.0.dev0 v20.0.0.dev0
+$ git push --atomic origin main v20.0.0.dev0
+:: Looking good? (y/N)
+>
 ```
 
 This will require bypassing branch protection rules. This is necessary because the tag `tbump` creates must be pushed atomically with the commit.
