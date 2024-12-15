@@ -176,9 +176,9 @@ Apply all fixes in a corresponding `backports/${Halide_VERSION_MAJOR}.x` branch.
 
 If the branch does exist, it should be current with the last point release.
 
-## Step 1: Cherry-pick fixes from Master into the Backports branch
+## Step 1: Cherry-pick fixes from main into the Backports branch
 
-Cherry-pick fixes from master into this branch that have passed Q/A.  Be sure to use the -x flag for `git cherry-pick -x` to include the relevant change-set in the commit log.  Push these and create a PR to merge them into the backports branch. Don't squash the commit logs during the PR to make it easier to backtrack!
+Cherry-pick fixes from `main` into this branch that have passed Q/A.  Be sure to use the -x flag for `git cherry-pick -x` to include the relevant change-set in the commit log.  Push these and create a PR to merge them into the backports branch. Don't squash the commit logs during the PR to make it easier to backtrack!
 
 ## Step 2: Bump the point release
  
@@ -194,7 +194,7 @@ As part of the pull request, the build bots will create the binary build product
 
 ## Steps 3, 4, 5, 6: 
 
-Same as above for a new major release. You can skip step 3 because no LLVM versions were changed. Docs and tutorials should only be regenerated if there are significant documentation changes.
+Same as above for a new major release. You can skip step 3 because no LLVM versions were changed. Docs and tutorials should only be regenerated if there are in fact documentation changes.
 
 ## Step 7: Let people know!
 
