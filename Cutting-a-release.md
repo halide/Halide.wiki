@@ -15,11 +15,18 @@ First, check-out the commit that will constitute the release. Ideally, this will
 
 Create a branch off of this commit named `release/${Halide_VERSION_MAJOR}.x`. Push it.
 
+Save the release commit to your environment by running:
+
+```console
+$ export COMMIT="$(git rev-parse HEAD)"
+```
+
 ## Step 2: Bump the version on main
 
 Switch back to `main` and run [tbump](https://github.com/your-tools/tbump) with the next major version:
 
 ```console
+$ git checkout main
 $ export Halide_NEXT_VERSION="$((Halide_VERSION_MAJOR + 1)).0.0"
 $ tbump "${Halide_NEXT_VERSION}"
 :: Bumping from 19.0.0 to 20.0.0
@@ -49,6 +56,12 @@ $ git push --atomic origin main v20.0.0.dev0
 ```
 
 This will require bypassing branch protection rules. This is necessary because the tag `tbump` creates must be pushed atomically with the commit.
+
+Switch back to the release branch:
+
+```console
+$ git checkout -
+```
 
 ## Step 3: Update the buildbot master
 
@@ -105,7 +118,7 @@ make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh
 
 This script requires `gdb`, so running on Linux is much easier than macOS. Also note you must have functioning OpenCL installed. (Don't forget to use the correct version of LLVM!)
 
-In the halide.github.com repo:
+In the [halide.github.com repo](https://github.com/halide/halide.github.com):
 
 ```
 cd tutorials/ && bash ./gen_tutorials.sh $(ls /path/to/halide/tutorial/*.{cpp,sh})
@@ -125,12 +138,21 @@ git commit -am "Regenerate tutorials for Halide ${Halide_VERSION}"
 
 ## Step 8: Update documentation
 
-Again in the halide.github.com repo do:
+> [!NOTE]  
+> TODO: this should be automated on GitHub Actions
 
+First, build the documentation using CMake:
+
+```console
+$ cmake --preset macOS-vcpkg -DWITH_DOCS=YES  # for example
+$ cmake --build build/macOS-vcpkg --target doc
 ```
+
+Now switch to the the halide.github.com repo and run:
+
+```console
 $ git rm -r docs
-$ make -C /path/to/halide doc 
-$ cp -r /path/to/halide/share/doc/Halide/ docs
+$ cp -r ../Halide/build/macOS-vcpkg/doc/html/ docs
 $ git add docs
 ```
 
@@ -138,8 +160,8 @@ Sanity check the docs and tutorials by opening docs/index.html in a browser
 
 Finally, commit the result:
 
-```
-git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
+```console
+$ git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
 ```
 
 ## Step 9: Let people know!
