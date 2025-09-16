@@ -65,7 +65,7 @@ $ git checkout -
 
 ## Step 3: Update the buildbot master
 
-The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See [halide/build_bot#191] for an example. Get that merged and restart the build-master (currently only @steven-johnson can do this).
+The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See [halide/build_bot#191] for an example. Get that merged and restart the build-master.
 
 It might be necessary to force-schedule the packaging builds.
 
