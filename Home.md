@@ -8,12 +8,11 @@
 - [[Minimal JIT compiled example]]
 - [[Minimal AOT compiled example]]
 - [[Minimal GPU example]]
-- [[Getting started on Ubuntu 22.04 LTS]]
 
 ### For contributors
 - [[System Architecture]]
-- [[Setting up on Ubuntu 20.04 LTS]]
 - [[Setting up on macOS]]
+- [[Getting started on Ubuntu 22.04 LTS]]
 - [[Cutting a release]]
 
 
