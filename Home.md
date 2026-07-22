@@ -13,6 +13,7 @@
 - [[System Architecture]]
 - [[Setting up on macOS]]
 - [[Getting started on Ubuntu 22.04 LTS]]
+- [[Sharing ccache across git worktrees]]
 - [[Cutting a release]]
 
 
