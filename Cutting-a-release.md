@@ -69,46 +69,26 @@ The buildbot master currently has a hard-coded list of Halide and LLVM versions.
 
 It might be necessary to force-schedule the packaging builds.
 
-## Step 4: Write a change-log for the release
+## Step 4: Create a new GitHub release
 
-Look through the git history for a list of changes and write a change-log while you wait for the buildbots to run.
+Begin drafting a new release here: https://github.com/halide/Halide/releases/new
 
-A useful command is:
+The tag should be `v${Halide_VERSION}`.
+
+Look through the git history for a list of changes and write a change-log while you wait for the buildbots to run. A useful command is:
 
 ```
 $ git log --no-merges --oneline ${PREVIOUS_RELEASE}..${COMMIT}
 ```
 
-## Step 5: Get the binaries from the buildbots
+Be sure to look at any PRs tagged `release_notes` or `dev_meeting`.
 
-Some time after updating the buildbot master, there should be new binaries ready for Halide. You should expect to see:
+Once you create the release, a workflow will trigger a build of binary artifacts which will be uploaded to PyPI.
 
-```
-Halide-${Halide_VERSION}-arm-32-linux-${COMMIT}
-Halide-${Halide_VERSION}-arm-64-linux-${COMMIT}
-Halide-${Halide_VERSION}-arm-64-osx-${COMMIT}
-Halide-${Halide_VERSION}-x86-32-linux-${COMMIT}
-Halide-${Halide_VERSION}-x86-32-windows-${COMMIT}
-Halide-${Halide_VERSION}-x86-64-linux-${COMMIT}
-Halide-${Halide_VERSION}-x86-64-osx-${COMMIT}
-Halide-${Halide_VERSION}-x86-64-windows-${COMMIT}
-```
+## Step 5: Update the tutorial
 
-Download these via
-
-```
-$ wget -nd --directory-prefix="${COMMIT}" -r --no-parent --no-clobber -A "*${COMMIT}*" https://buildbot.halide-lang.org/
-```
-
-This will save all eight archives to a directory named `$COMMIT`.
-
-## Step 6: Create a new GitHub release
-
-Begin drafting a new release here: https://github.com/halide/Halide/releases/new
-
-The tag should be `v${Halide_VERSION}`. Paste in the change-log you wrote in Step 4 and upload the binaries you got in Step 5. Now you're set!
-
-## Step 7: Update the tutorial
+> [!NOTE]  
+> TODO: this should be automated on GitHub Actions and modernized/driven by CMake.
 
 In the Halide repo, sync to `${COMMIT}`, then:
 
@@ -134,9 +114,7 @@ Finally, commit the result:
 git commit -am "Regenerate tutorials for Halide ${Halide_VERSION}"
 ```
 
-**TODO:** convert these steps to CMake.
-
-## Step 8: Update documentation
+## Step 6: Update documentation
 
 > [!NOTE]  
 > TODO: this should be automated on GitHub Actions
@@ -164,7 +142,7 @@ Finally, commit the result:
 $ git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
 ```
 
-## Step 9: Let people know!
+## Step 7: Let people know!
 
 Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
 
@@ -192,7 +170,7 @@ Open a pull request to merge these changes into the release branch (eg [#5734]).
 
 As part of the pull request, the build bots will create the binary build products using the version label updated in the CMakeLists.txt.  After all changes are approved and the build and tests succeed, these binaries can be used for the release notes (steps 3-6).
 
-## Steps 3, 4, 5, 6: 
+## Steps 3-6: 
 
 Same as above for a new major release. You can skip step 3 because no LLVM versions were changed. Docs and tutorials should only be regenerated if there are in fact documentation changes.
 
