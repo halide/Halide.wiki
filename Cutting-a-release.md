@@ -67,8 +67,6 @@ $ git checkout -
 
 The buildbot master currently has a hard-coded list of Halide and LLVM versions. These need to be updated for the new release. See [halide/build_bot#191] for an example. Get that merged and restart the build-master.
 
-It might be necessary to force-schedule the packaging builds.
-
 ## Step 4: Create a new GitHub release
 
 Begin drafting a new release here: https://github.com/halide/Halide/releases/new
@@ -85,64 +83,7 @@ Be sure to look at any PRs tagged `release_notes` or `dev_meeting`.
 
 Once you create the release, a workflow will trigger a build of binary artifacts which will be uploaded to PyPI.
 
-## Step 5: Update the tutorial
-
-> [!NOTE]  
-> TODO: this should be automated on GitHub Actions and modernized/driven by CMake.
-
-In the Halide repo, sync to `${COMMIT}`, then:
-
-```
-make distrib -j32 && cd tutorial/figures && bash ./generate_output_snippets.sh
-```
-
-This script requires `gdb`, so running on Linux is much easier than macOS. Also note you must have functioning OpenCL installed. (Don't forget to use the correct version of LLVM!)
-
-In the [halide.github.com repo](https://github.com/halide/halide.github.com):
-
-```
-cd tutorials/ && bash ./gen_tutorials.sh $(ls /path/to/halide/tutorial/*.{cpp,sh})
-``` 
-
-Again, this is likely to require running from a Linux box. You must have `highlight` installed.
-
-Sanity-check the tutorials by opening tutorials/tutorial_introduction.html in a browser
-
-Finally, commit the result:
-
-```
-git commit -am "Regenerate tutorials for Halide ${Halide_VERSION}"
-```
-
-## Step 6: Update documentation
-
-> [!NOTE]  
-> TODO: this should be automated on GitHub Actions
-
-First, build the documentation using CMake:
-
-```console
-$ cmake --preset macOS-vcpkg -DWITH_DOCS=YES  # for example
-$ cmake --build build/macOS-vcpkg --target doc
-```
-
-Now switch to the the halide.github.com repo and run:
-
-```console
-$ git rm -r docs
-$ cp -r ../Halide/build/macOS-vcpkg/doc/html/ docs
-$ git add docs
-```
-
-Sanity check the docs and tutorials by opening docs/index.html in a browser
-
-Finally, commit the result:
-
-```console
-$ git commit -am "Regenerate documentation for Halide ${Halide_VERSION}"
-```
-
-## Step 7: Let people know!
+## Step 5: Let people know!
 
 Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
 
@@ -170,13 +111,9 @@ Open a pull request to merge these changes into the release branch (eg [#5734]).
 
 As part of the pull request, the build bots will create the binary build products using the version label updated in the CMakeLists.txt.  After all changes are approved and the build and tests succeed, these binaries can be used for the release notes (steps 3-6).
 
-## Steps 3-6: 
+## Steps 3-5: 
 
-Same as above for a new major release. You can skip step 3 because no LLVM versions were changed. Docs and tutorials should only be regenerated if there are in fact documentation changes.
-
-## Step 7: Let people know!
-
-Send an email to `halide-dev@lists.csail.mit.edu`. Also let our package maintainer partners know about the changes. We keep an open issue tracking this here: [#4660]
+Same as above for a new major release. You can skip step 3 because no LLVM versions were changed.
 
 [#4660]: https://github.com/halide/Halide/issues/4660
 [#5734]: https://github.com/halide/Halide/pull/5734
